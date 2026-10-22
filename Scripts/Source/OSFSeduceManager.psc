@@ -156,7 +156,7 @@ EndFunction
 OSFTypes:SceneOptions Function BuildSceneOptions()
     OSFTypes:SceneOptions opts = new OSFTypes:SceneOptions
     if SeduceStripMode
-        opts.StripMode = SeduceStripMode.GetValue() as int
+        opts.HideApparelMode = SeduceStripMode.GetValue() as int
     endif
     if SeduceLoopScale
         opts.LoopScale = SeduceLoopScale.GetValue()

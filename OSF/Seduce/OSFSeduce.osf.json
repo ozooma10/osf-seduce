@@ -1,14 +1,341 @@
 {
-  "schema": 1,
+  "schema": 2,
   "name": "OSF Seduce Animations",
   "roles": [
-    {"name": "bottom"},
-    {"name": "top", "equip": {"male": "Robert S Body Replacer.esm|0x804", "female": "Dick.esm|0x81D"}}
-  ],
-  "scenes": [
     {
-      "id": "osf_seduce_bridge",
+      "name": "bottom"
+    },
+    {
+      "name": "top",
+      "equip": {
+        "male": "Robert S Body Replacer.esm|0x804",
+        "female": "Dick.esm|0x81D"
+      }
+    }
+  ],
+  "nodes": [
+    {
       "name": "Seduce Bridge",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
+          ]
+        }
+      ],
+      "id": "osf_seduce_bridge/intro",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.low"
+          ],
+          "name": "Introduction",
+          "clips": [
+            "OSF/Seduce/Animations/bridge01bot.af",
+            "OSF/Seduce/Animations/bridge01top.af"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_bridge/build",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_bridge/build",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_bridge/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.013,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.106,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.2,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.285,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.37,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.455,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.54,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.61,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.673,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.735,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.798,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.86,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "bridge",
+        "adult",
+        "mf",
+        "mm",
+        "ff",
+        "seduce.entry"
+      ]
+    },
+    {
+      "name": "Seduce Bridge",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
+          ]
+        }
+      ],
+      "id": "osf_seduce_bridge/build",
+      "loops": 3,
+      "stages": [
+        {
+          "tags": [
+            "intensity.medium"
+          ],
+          "name": "Steady",
+          "clips": [
+            "OSF/Seduce/Animations/bridge02bot.af",
+            "OSF/Seduce/Animations/bridge02top.af"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_bridge/intense",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_bridge/intense",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_bridge/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.031,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.094,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.156,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.219,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.281,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.344,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.406,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.466,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.516,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.566,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.616,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.658,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.699,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.741,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.782,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.832,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.897,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.96,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
       "tags": [
         "osf",
         "seduce",
@@ -18,533 +345,10 @@
         "mf",
         "mm",
         "ff"
-      ],
-      "entry": "intro",
-      "linearStages": [
-        "intro",
-        "build",
-        "intense",
-        "climax"
-      ],
-      "nodes": [
-        {
-          "id": "intro",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": [
-                "intensity.low"
-              ],
-              "name": "Introduction",
-              "clips": [
-                "OSF/Seduce/Animations/bridge01bot.af",
-                "OSF/Seduce/Animations/bridge01top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "build",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "build",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.013,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.106,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.2,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.285,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.37,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.455,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.54,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.61,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.673,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.735,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.798,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.86,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "build",
-          "allowManualHold": true,
-          "loops": 3,
-          "stages": [
-            {
-              "tags": [
-                "intensity.medium"
-              ],
-              "name": "Steady",
-              "clips": [
-                "OSF/Seduce/Animations/bridge02bot.af",
-                "OSF/Seduce/Animations/bridge02top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "intense",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "intense",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.031,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.094,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.156,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.219,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.281,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.344,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.406,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.466,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.516,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.566,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.616,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.658,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.699,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.741,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.782,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.832,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.897,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.96,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "intense",
-          "allowManualHold": true,
-          "loops": 3,
-          "stages": [
-            {
-              "tags": [
-                "intensity.high"
-              ],
-              "name": "Intense",
-              "clips": [
-                "OSF/Seduce/Animations/bridge03bot.af",
-                "OSF/Seduce/Animations/bridge03top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "climax",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "climax",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.05,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.1,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.2,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.25,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.325,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.375,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.475,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.525,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.575,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.65,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.7,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.75,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.838,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.888,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.963,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "climax",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": [
-                "intensity.high"
-              ],
-              "name": "Finishing",
-              "clips": [
-                "OSF/Seduce/Animations/bridge03bot.af",
-                "OSF/Seduce/Animations/bridge03top.af"
-              ]
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.06,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.13,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.19,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.24,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.28,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.32,
-              "id": "climax",
-              "role": "bottom"
-            },
-            {
-              "at": 0.35,
-              "id": "climax",
-              "role": "top"
-            },
-            {
-              "at": 0.62,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.75,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.88,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            }
-          ],
-          "edges": [
-            {
-              "to": "$end",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "End",
-              "to": "$end",
-              "when": "advance",
-              "default": true
-            }
-          ]
-        }
-      ],
+      ]
+    },
+    {
+      "name": "Seduce Bridge",
       "roles": [
         {
           "name": "bottom",
@@ -557,11 +361,593 @@
             "C_GenitalsRoot"
           ]
         }
+      ],
+      "id": "osf_seduce_bridge/intense",
+      "loops": 3,
+      "stages": [
+        {
+          "tags": [
+            "intensity.high"
+          ],
+          "name": "Intense",
+          "clips": [
+            "OSF/Seduce/Animations/bridge03bot.af",
+            "OSF/Seduce/Animations/bridge03top.af"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_bridge/climax",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_bridge/climax",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_bridge/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.05,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.1,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.2,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.25,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.325,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.375,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.475,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.525,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.575,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.65,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.7,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.75,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.838,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.888,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.963,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "bridge",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
       ]
     },
     {
-      "id": "osf_seduce_downdog",
+      "name": "Seduce Bridge",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
+          ]
+        }
+      ],
+      "id": "osf_seduce_bridge/climax",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.high"
+          ],
+          "name": "Finishing",
+          "clips": [
+            "OSF/Seduce/Animations/bridge03bot.af",
+            "OSF/Seduce/Animations/bridge03top.af"
+          ]
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.06,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.13,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.19,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.24,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.28,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.32,
+          "id": "climax",
+          "role": "bottom"
+        },
+        {
+          "at": 0.35,
+          "id": "climax",
+          "role": "top"
+        },
+        {
+          "at": 0.62,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.75,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.88,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        }
+      ],
+      "edges": [
+        {
+          "to": "$end",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "End",
+          "to": "$end",
+          "when": "advance",
+          "default": true
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "bridge",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
+      ]
+    },
+    {
       "name": "Seduce Down Dog",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
+          ]
+        }
+      ],
+      "id": "osf_seduce_downdog/intro",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.low"
+          ],
+          "name": "Introduction",
+          "clips": [
+            "OSF/Seduce/Animations/downdog01bot.af",
+            "OSF/Seduce/Animations/downdog01top.af"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_downdog/build",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_downdog/build",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_downdog/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.04,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.12,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.225,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.3,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.41,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.47,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.56,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.62,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.7,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.76,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.84,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.9,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "downdog",
+        "adult",
+        "mf",
+        "mm",
+        "ff",
+        "seduce.entry"
+      ]
+    },
+    {
+      "name": "Seduce Down Dog",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
+          ]
+        }
+      ],
+      "id": "osf_seduce_downdog/build",
+      "loops": 3,
+      "stages": [
+        {
+          "tags": [
+            "intensity.medium"
+          ],
+          "name": "Steady",
+          "clips": [
+            "OSF/Seduce/Animations/downdog02bot.af",
+            "OSF/Seduce/Animations/downdog02top.af"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_downdog/intense",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_downdog/intense",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_downdog/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.04,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.1,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.165,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.23,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.29,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.355,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.415,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.475,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.525,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.575,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.625,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.665,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.71,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.75,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.79,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.84,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.905,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.965,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
       "tags": [
         "osf",
         "seduce",
@@ -571,533 +957,10 @@
         "mf",
         "mm",
         "ff"
-      ],
-      "entry": "intro",
-      "linearStages": [
-        "intro",
-        "build",
-        "intense",
-        "climax"
-      ],
-      "nodes": [
-        {
-          "id": "intro",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": [
-                "intensity.low"
-              ],
-              "name": "Introduction",
-              "clips": [
-                "OSF/Seduce/Animations/downdog01bot.af",
-                "OSF/Seduce/Animations/downdog01top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "build",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "build",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.04,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.12,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.225,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.3,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.41,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.47,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.56,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.62,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.7,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.76,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.84,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.9,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "build",
-          "allowManualHold": true,
-          "loops": 3,
-          "stages": [
-            {
-              "tags": [
-                "intensity.medium"
-              ],
-              "name": "Steady",
-              "clips": [
-                "OSF/Seduce/Animations/downdog02bot.af",
-                "OSF/Seduce/Animations/downdog02top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "intense",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "intense",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.04,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.1,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.165,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.23,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.29,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.355,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.415,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.475,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.525,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.575,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.625,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.665,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.71,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.75,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.79,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.84,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.905,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.965,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "intense",
-          "allowManualHold": true,
-          "loops": 3,
-          "stages": [
-            {
-              "tags": [
-                "intensity.high"
-              ],
-              "name": "Intense",
-              "clips": [
-                "OSF/Seduce/Animations/downdog03bot.af",
-                "OSF/Seduce/Animations/downdog03top.af"
-              ]
-            }
-          ],
-          "edges": [
-            {
-              "to": "climax",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "Continue",
-              "to": "climax",
-              "when": "advance",
-              "default": true
-            },
-            {
-              "id": "climax",
-              "label": "Finish",
-              "to": "climax",
-              "when": "advance"
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.055,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.11,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.205,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.26,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.33,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.385,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.48,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.535,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.58,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.66,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.705,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.76,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.84,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.895,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native",
-              "repeat": "loop"
-            },
-            {
-              "at": 0.965,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native",
-              "repeat": "loop"
-            }
-          ]
-        },
-        {
-          "id": "climax",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": [
-                "intensity.high"
-              ],
-              "name": "Finishing",
-              "clips": [
-                "OSF/Seduce/Animations/downdog03bot.af",
-                "OSF/Seduce/Animations/downdog03top.af"
-              ]
-            }
-          ],
-          "cue": [
-            {
-              "at": 0.065,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.14,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.195,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.25,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.285,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.33,
-              "id": "climax",
-              "role": "bottom"
-            },
-            {
-              "at": 0.36,
-              "id": "climax",
-              "role": "top"
-            },
-            {
-              "at": 0.625,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            },
-            {
-              "at": 0.76,
-              "id": "beat",
-              "role": "top",
-              "delivery": "native"
-            },
-            {
-              "at": 0.885,
-              "id": "beat",
-              "role": "bottom",
-              "delivery": "native"
-            }
-          ],
-          "edges": [
-            {
-              "to": "$end",
-              "when": "loops"
-            },
-            {
-              "id": "next",
-              "label": "End",
-              "to": "$end",
-              "when": "advance",
-              "default": true
-            }
-          ]
-        }
-      ],
+      ]
+    },
+    {
+      "name": "Seduce Down Dog",
       "roles": [
         {
           "name": "bottom",
@@ -1110,127 +973,615 @@
             "C_GenitalsRoot"
           ]
         }
-      ]
-    },
-    {
-      "id": "osf_seduce_eagle",
-      "name": "Seduce Eagle",
-      "tags": ["osf", "seduce", "paired", "eagle", "adult", "mf", "mm", "ff"],
-      "entry": "intro",
-      "linearStages": ["intro", "build", "intense", "climax"],
-      "nodes": [
+      ],
+      "id": "osf_seduce_downdog/intense",
+      "loops": 3,
+      "stages": [
         {
-          "id": "intro",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": ["intensity.low"],
-              "clips": ["OSF/Seduce/Animations/eagle01bot.af", "OSF/Seduce/Animations/eagle01top.af"]
-            }
+          "tags": [
+            "intensity.high"
           ],
-          "sound": [
-            {
-              "role": "bottom",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"med": [0.025, 0.21, 0.385], "low": [0.545, 0.685, 0.815]}
-            },
-            {
-              "role": "top",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"low": [0.11, 0.29, 0.6, 0.745, 0.875], "med": [0.46]}
-            }
-          ],
-          "edges": [
-            {"to": "build", "when": "loops"},
-            {"id": "next", "label": "Continue", "to": "build", "when": "advance", "default": true},
-            {"id": "climax", "label": "Finish", "to": "climax", "when": "advance"}
+          "name": "Intense",
+          "clips": [
+            "OSF/Seduce/Animations/downdog03bot.af",
+            "OSF/Seduce/Animations/downdog03top.af"
           ]
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_downdog/climax",
+          "when": "loops"
         },
         {
-          "id": "build",
-          "loops": 3,
-          "stages": [
-            {
-              "tags": ["intensity.medium"],
-              "clips": ["OSF/Seduce/Animations/eagle02bot.af", "OSF/Seduce/Animations/eagle02top.af"]
-            }
-          ],
-          "sound": [
-            {
-              "role": "bottom",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"low": [0.035, 0.16, 0.285, 0.41, 0.52, 0.785], "loud": [0.62, 0.705, 0.9]}
-            },
-            {
-              "role": "top",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"low": [0.098, 0.222, 0.348, 0.47, 0.57, 0.962], "loud": [0.66, 0.745, 0.835]}
-            }
-          ],
-          "edges": [
-            {"to": "intense", "when": "loops"},
-            {"id": "next", "label": "Continue", "to": "intense", "when": "advance", "default": true},
-            {"id": "climax", "label": "Finish", "to": "climax", "when": "advance"}
-          ]
-        },
-        {
-          "id": "intense",
-          "loops": 3,
-          "stages": [
-            {
-              "tags": ["intensity.high"],
-              "clips": ["OSF/Seduce/Animations/eagle03bot.af", "OSF/Seduce/Animations/eagle03top.af"]
-            }
-          ],
-          "sound": [
-            {
-              "role": "bottom",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"loud": [0.052, 0.202, 0.327, 0.477, 0.577, 0.702, 0.84, 0.965]}
-            },
-            {
-              "role": "top",
-              "repeat": "loop",
-              "spec": "$seduce,{gender},moan",
-              "at": {"loud": [0.104, 0.254, 0.528, 0.654, 0.89], "med": [0.378, 0.752]}
-            }
-          ],
-          "edges": [
-            {"to": "climax", "when": "loops"},
-            {"id": "next", "label": "Continue", "to": "climax", "when": "advance", "default": true},
-            {"id": "climax", "label": "Finish", "to": "climax", "when": "advance"}
-          ]
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_downdog/climax",
+          "when": "advance",
+          "default": true
         },
         {
           "id": "climax",
-          "loops": 1,
-          "stages": [
-            {
-              "tags": ["intensity.high"],
-              "clips": ["OSF/Seduce/Animations/eagle03bot.af", "OSF/Seduce/Animations/eagle03top.af"]
-            }
-          ],
-          "sound": [
-            {
-              "role": "bottom",
-              "spec": "$seduce,{gender},moan",
-              "at": {"loud": [0.062, 0.192, 0.282], "low": [0.622, 0.882]}
-            },
-            {"role": "bottom", "spec": "$seduce,{gender},climax", "at": [0.325]},
-            {"role": "top", "spec": "$seduce,{gender},moan", "at": {"loud": [0.132, 0.242], "low": [0.752]}},
-            {"role": "top", "spec": "$seduce,{gender},climax", "at": [0.355]}
-          ],
-          "cue": [{"at": 0.325, "id": "climax", "role": "bottom"}, {"at": 0.355, "id": "climax", "role": "top"}],
-          "edges": [
-            {"to": "$end", "when": "loops"},
-            {"id": "next", "label": "End", "to": "$end", "when": "advance", "default": true}
+          "label": "Finish",
+          "to": "osf_seduce_downdog/climax",
+          "when": "advance"
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.055,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.11,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.205,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.26,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.33,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.385,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.48,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.535,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.58,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.66,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.705,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.76,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.84,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.895,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native",
+          "repeat": "loop"
+        },
+        {
+          "at": 0.965,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native",
+          "repeat": "loop"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "downdog",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
+      ]
+    },
+    {
+      "name": "Seduce Down Dog",
+      "roles": [
+        {
+          "name": "bottom",
+          "gender": "any"
+        },
+        {
+          "name": "top",
+          "gender": "any",
+          "preserveBones": [
+            "C_GenitalsRoot"
           ]
         }
+      ],
+      "id": "osf_seduce_downdog/climax",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.high"
+          ],
+          "name": "Finishing",
+          "clips": [
+            "OSF/Seduce/Animations/downdog03bot.af",
+            "OSF/Seduce/Animations/downdog03top.af"
+          ]
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.065,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.14,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.195,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.25,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.285,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.33,
+          "id": "climax",
+          "role": "bottom"
+        },
+        {
+          "at": 0.36,
+          "id": "climax",
+          "role": "top"
+        },
+        {
+          "at": 0.625,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        },
+        {
+          "at": 0.76,
+          "id": "beat",
+          "role": "top",
+          "delivery": "native"
+        },
+        {
+          "at": 0.885,
+          "id": "beat",
+          "role": "bottom",
+          "delivery": "native"
+        }
+      ],
+      "edges": [
+        {
+          "to": "$end",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "End",
+          "to": "$end",
+          "when": "advance",
+          "default": true
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "downdog",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
+      ]
+    },
+    {
+      "name": "Seduce Eagle",
+      "id": "osf_seduce_eagle/intro",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.low"
+          ],
+          "clips": [
+            "OSF/Seduce/Animations/eagle01bot.af",
+            "OSF/Seduce/Animations/eagle01top.af"
+          ]
+        }
+      ],
+      "sound": [
+        {
+          "role": "bottom",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "med": [
+              0.025,
+              0.21,
+              0.385
+            ],
+            "low": [
+              0.545,
+              0.685,
+              0.815
+            ]
+          }
+        },
+        {
+          "role": "top",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "low": [
+              0.11,
+              0.29,
+              0.6,
+              0.745,
+              0.875
+            ],
+            "med": [
+              0.46
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_eagle/build",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_eagle/build",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_eagle/climax",
+          "when": "advance"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "eagle",
+        "adult",
+        "mf",
+        "mm",
+        "ff",
+        "seduce.entry"
+      ]
+    },
+    {
+      "name": "Seduce Eagle",
+      "id": "osf_seduce_eagle/build",
+      "loops": 3,
+      "stages": [
+        {
+          "tags": [
+            "intensity.medium"
+          ],
+          "clips": [
+            "OSF/Seduce/Animations/eagle02bot.af",
+            "OSF/Seduce/Animations/eagle02top.af"
+          ]
+        }
+      ],
+      "sound": [
+        {
+          "role": "bottom",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "low": [
+              0.035,
+              0.16,
+              0.285,
+              0.41,
+              0.52,
+              0.785
+            ],
+            "loud": [
+              0.62,
+              0.705,
+              0.9
+            ]
+          }
+        },
+        {
+          "role": "top",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "low": [
+              0.098,
+              0.222,
+              0.348,
+              0.47,
+              0.57,
+              0.962
+            ],
+            "loud": [
+              0.66,
+              0.745,
+              0.835
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_eagle/intense",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_eagle/intense",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_eagle/climax",
+          "when": "advance"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "eagle",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
+      ]
+    },
+    {
+      "name": "Seduce Eagle",
+      "id": "osf_seduce_eagle/intense",
+      "loops": 3,
+      "stages": [
+        {
+          "tags": [
+            "intensity.high"
+          ],
+          "clips": [
+            "OSF/Seduce/Animations/eagle03bot.af",
+            "OSF/Seduce/Animations/eagle03top.af"
+          ]
+        }
+      ],
+      "sound": [
+        {
+          "role": "bottom",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "loud": [
+              0.052,
+              0.202,
+              0.327,
+              0.477,
+              0.577,
+              0.702,
+              0.84,
+              0.965
+            ]
+          }
+        },
+        {
+          "role": "top",
+          "repeat": "loop",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "loud": [
+              0.104,
+              0.254,
+              0.528,
+              0.654,
+              0.89
+            ],
+            "med": [
+              0.378,
+              0.752
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": "osf_seduce_eagle/climax",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "Continue",
+          "to": "osf_seduce_eagle/climax",
+          "when": "advance",
+          "default": true
+        },
+        {
+          "id": "climax",
+          "label": "Finish",
+          "to": "osf_seduce_eagle/climax",
+          "when": "advance"
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "eagle",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
+      ]
+    },
+    {
+      "name": "Seduce Eagle",
+      "id": "osf_seduce_eagle/climax",
+      "loops": 1,
+      "stages": [
+        {
+          "tags": [
+            "intensity.high"
+          ],
+          "clips": [
+            "OSF/Seduce/Animations/eagle03bot.af",
+            "OSF/Seduce/Animations/eagle03top.af"
+          ]
+        }
+      ],
+      "sound": [
+        {
+          "role": "bottom",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "loud": [
+              0.062,
+              0.192,
+              0.282
+            ],
+            "low": [
+              0.622,
+              0.882
+            ]
+          }
+        },
+        {
+          "role": "bottom",
+          "spec": "$seduce,{gender},climax",
+          "at": [
+            0.325
+          ]
+        },
+        {
+          "role": "top",
+          "spec": "$seduce,{gender},moan",
+          "at": {
+            "loud": [
+              0.132,
+              0.242
+            ],
+            "low": [
+              0.752
+            ]
+          }
+        },
+        {
+          "role": "top",
+          "spec": "$seduce,{gender},climax",
+          "at": [
+            0.355
+          ]
+        }
+      ],
+      "cue": [
+        {
+          "at": 0.325,
+          "id": "climax",
+          "role": "bottom"
+        },
+        {
+          "at": 0.355,
+          "id": "climax",
+          "role": "top"
+        }
+      ],
+      "edges": [
+        {
+          "to": "$end",
+          "when": "loops"
+        },
+        {
+          "id": "next",
+          "label": "End",
+          "to": "$end",
+          "when": "advance",
+          "default": true
+        }
+      ],
+      "tags": [
+        "osf",
+        "seduce",
+        "paired",
+        "eagle",
+        "adult",
+        "mf",
+        "mm",
+        "ff"
       ]
     }
   ]
