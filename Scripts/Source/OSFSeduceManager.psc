@@ -10,7 +10,7 @@ GlobalVariable Property SeduceAffinityIncreaseGlobal Auto    ; affinity added pe
 GlobalVariable Property SeduceChangeAngerLevelGlobal Auto    ; 0/1 -- apply anger reduction?
 GlobalVariable Property SeduceAngerLevelDecreaseGlobal Auto  ; anger subtracted per partner climax
 
-; --- per-start scene overrides (fed to OSFTypes:SceneOptions at scene start) ----
+; --- per-start scene overrides (fed to OSFIntimacyTypes:EncounterRequest at scene start) ----
 ; Tri-states store the OSF convention: -1 inherit the pack default, 0 force OFF, 1 force ON.
 ; Set the GlobalVariable record defaults in CK to -1 / -1 / -1 / 1.0 so an un-touched config = no override.
 GlobalVariable Property SeduceStripMode Auto         ; strip actors:  -1 inherit / 0 off / 1 on
@@ -153,13 +153,13 @@ EndFunction
 ; written when its GlobalVariable property is filled; an unfilled one leaves the
 ; struct default (StripMode/.. = -1 inherit, LoopScale = 1.0 no-op), so a missing
 ; record can never accidentally force a policy off.
-OSFTypes:SceneOptions Function BuildSceneOptions()
-    OSFTypes:SceneOptions opts = new OSFTypes:SceneOptions
+OSFIntimacyTypes:EncounterRequest Function BuildSceneOptions()
+    OSFIntimacyTypes:EncounterRequest opts = new OSFIntimacyTypes:EncounterRequest
     if SeduceStripMode
-        opts.HideApparelMode = SeduceStripMode.GetValue() as int
+        opts.StripMode = SeduceStripMode.GetValue() as int
     endif
     if SeduceLoopScale
-        opts.LoopScale = SeduceLoopScale.GetValue()
+        opts.LengthScale = SeduceLoopScale.GetValue()
     endif
     return opts
 EndFunction
@@ -169,7 +169,7 @@ EndFunction
 ; if the cast fails (manager not on that quest) so the scene still plays with pack
 ; defaults. Global so a TIF fragment can call it without holding a property:
 ;   OSFSeduce.BridgePlayerTop(akSpeaker, OSFSeduceManager.OptsFromQuest(GetOwningQuest()))
-OSFTypes:SceneOptions Function OptsFromQuest(Quest akQuest) global
+OSFIntimacyTypes:EncounterRequest Function OptsFromQuest(Quest akQuest) global
     OSFSeduceManager mgr = akQuest as OSFSeduceManager
     if mgr
         return mgr.BuildSceneOptions()

@@ -31,7 +31,12 @@
       },
       "entryPose": "bridge",
       "exitPose": "bridge",
-      "acts": []
+      "acts": [],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_bridge.build": {
       "motion": {
@@ -63,7 +68,12 @@
           "to": "bottom",
           "pace": "steady"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_bridge.intense": {
       "motion": {
@@ -95,7 +105,12 @@
           "to": "bottom",
           "pace": "fast"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_bridge.climax": {
       "motion": {
@@ -127,7 +142,12 @@
           "to": "bottom",
           "pace": "steady"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_downdog.intro": {
       "motion": {
@@ -152,7 +172,12 @@
       },
       "entryPose": "down_dog",
       "exitPose": "down_dog",
-      "acts": []
+      "acts": [],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_downdog.build": {
       "motion": {
@@ -184,7 +209,12 @@
           "to": "bottom",
           "pace": "steady"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_downdog.intense": {
       "motion": {
@@ -216,7 +246,12 @@
           "to": "bottom",
           "pace": "fast"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     },
     "osf_seduce_downdog.climax": {
       "motion": {
@@ -248,7 +283,12 @@
           "to": "bottom",
           "pace": "steady"
         }
-      ]
+      ],
+      "preparation": {
+        "strip": true,
+        "clearHeldItems": true,
+        "autoGear": true
+      }
     }
   }
 }
