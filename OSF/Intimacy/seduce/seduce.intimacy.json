@@ -2,13 +2,13 @@
   "schema": 2,
   "id": "osf.seduce.bridge-down-dog",
   "owner": "osf.seduce",
-  "revision": 1,
+  "revision": 3,
   "kind": "base",
   "vocabulary": {
     "osf.intimacy.core": 2
   },
   "nodes": {
-    "osf_seduce_bridge.intro": {
+    "osf_seduce_bridge/intro": {
       "motion": {
         "node": "osf_seduce_bridge/intro"
       },
@@ -31,14 +31,28 @@
       },
       "entryPose": "bridge",
       "exitPose": "bridge",
-      "acts": [],
+      "acts": [
+        {
+          "contact": [
+            {
+              "role": "top",
+              "part": "body"
+            },
+            {
+              "role": "bottom",
+              "part": "body"
+            }
+          ],
+          "pace": "slow"
+        }
+      ],
       "preparation": {
         "strip": true,
         "clearHeldItems": true,
         "autoGear": true
       }
     },
-    "osf_seduce_bridge.build": {
+    "osf_seduce_bridge/build": {
       "motion": {
         "node": "osf_seduce_bridge/build"
       },
@@ -75,7 +89,7 @@
         "autoGear": true
       }
     },
-    "osf_seduce_bridge.intense": {
+    "osf_seduce_bridge/intense": {
       "motion": {
         "node": "osf_seduce_bridge/intense"
       },
@@ -112,7 +126,7 @@
         "autoGear": true
       }
     },
-    "osf_seduce_bridge.climax": {
+    "osf_seduce_bridge/climax": {
       "motion": {
         "node": "osf_seduce_bridge/climax"
       },
@@ -149,7 +163,7 @@
         "autoGear": true
       }
     },
-    "osf_seduce_downdog.intro": {
+    "osf_seduce_downdog/intro": {
       "motion": {
         "node": "osf_seduce_downdog/intro"
       },
@@ -172,14 +186,28 @@
       },
       "entryPose": "down_dog",
       "exitPose": "down_dog",
-      "acts": [],
+      "acts": [
+        {
+          "contact": [
+            {
+              "role": "top",
+              "part": "body"
+            },
+            {
+              "role": "bottom",
+              "part": "body"
+            }
+          ],
+          "pace": "slow"
+        }
+      ],
       "preparation": {
         "strip": true,
         "clearHeldItems": true,
         "autoGear": true
       }
     },
-    "osf_seduce_downdog.build": {
+    "osf_seduce_downdog/build": {
       "motion": {
         "node": "osf_seduce_downdog/build"
       },
@@ -216,7 +244,7 @@
         "autoGear": true
       }
     },
-    "osf_seduce_downdog.intense": {
+    "osf_seduce_downdog/intense": {
       "motion": {
         "node": "osf_seduce_downdog/intense"
       },
@@ -253,7 +281,7 @@
         "autoGear": true
       }
     },
-    "osf_seduce_downdog.climax": {
+    "osf_seduce_downdog/climax": {
       "motion": {
         "node": "osf_seduce_downdog/climax"
       },

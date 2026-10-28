@@ -14,7 +14,9 @@ The mod requires:
 .\Build.ps1
 ```
 
-See `BUILD.md` for compile-only, deploy-only, and custom target examples.
+See `BUILD.md` for compile-only, deploy-only, and custom target examples. The introduction
+act annotations remain provisional; see [offline compatibility](OFFLINE_COMPATIBILITY.md)
+for the exact visual review gaps and current Eagle limitation.
 
 ## In-Game Smoke Test
 
@@ -27,7 +29,10 @@ cgf "OSFSeduce.Stop" <refA>
 cgf "OSFSeduce.Reload"
 ```
 
-The bridge selects scenes by tags, so any installed pack with matching `osf`/`seduce` tags can satisfy the calls.
+`Random` and the pose helpers select by tags among enabled sidecar-backed content. Matching
+tags alone do not opt a node into Intimacy. Caller-provided `Acts` and `ExcludeActs` are retained
+by the helpers and remain hard encounter constraints. A refused start reports its reason in
+`<Documents>\My Games\Starfield\SFSE\Logs\OSF Intimacy.log`.
 
 ## Credits
 

@@ -37,6 +37,8 @@ OSFIntimacyTypes:EncounterRequest Function NewRequest(Actor akTop, OSFIntimacyTy
     if akOpts
         req.StripMode = akOpts.StripMode
         req.LengthScale = akOpts.LengthScale
+        req.Acts = akOpts.Acts
+        req.ExcludeActs = akOpts.ExcludeActs
     endif
     return req
 EndFunction
@@ -78,8 +80,8 @@ Function PlayPlayerBottom(string asId, Actor akNPC, OSFIntimacyTypes:EncounterRe
 EndFunction
 
 ; --- tag play (pack-agnostic; preferred) -------------------------------------
-; Picks a random installed scene carrying asSubTag (plus OSF Intimacy's adult and composition tags).
-; Any pack that tags a scene to match can satisfy these.
+; Picks an enabled, sidecar-backed node carrying asSubTag; caller act constraints still apply.
+; Any pack satisfying the tags, sidecar, cast, site and act requirements can qualify.
 Function PlayTag(string asSubTag, Actor akBottom, Actor akTop, OSFIntimacyTypes:EncounterRequest akOpts = None) global
     if !AreAdultActors(akBottom, akTop)
         return

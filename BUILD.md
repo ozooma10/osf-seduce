@@ -29,3 +29,29 @@ Deployment copies:
 - `Sound`
 
 It overwrites matching files but does not mirror-delete unrelated files from the target mod folder.
+
+## Offline compatibility after Intimacy request changes
+
+Rebuild every Seduce caller and fragment using the current sibling framework sources. Run
+from the source folder so the Papyrus compiler cannot scan generated directories elsewhere:
+
+```powershell
+Push-Location Scripts/Source
+try { & ../../Build.ps1 -NoDeploy } finally { Pop-Location }
+```
+
+This writes compiled PEX files under `Scripts/` and does not deploy. `NewRequest` preserves
+caller-supplied `Acts` and `ExcludeActs`; defaults remain empty. Callers requiring `Acts = "vaginal"`
+will reject the provisional body-contact intros because inclusion checks the entry act set.
+
+From the **OSF Intimacy** repository, validate the actual Seduce payload with the production loader:
+
+```powershell
+xmake build -P test/content -j 2 seduce-content-validate
+python tools/Verify-SeduceConversion.py "../OSF Seduce" --runtime-validator build/content-tests/seduce-content-validate.exe
+```
+
+The Python check covers identities, entry declarations, existing assets, beats and conversion
+invariants. The native executable resolves all converted nodes and segments using the same
+semantic code as the plugin. Neither validates visual contact, alignment or audio; see
+[offline compatibility and review flags](OFFLINE_COMPATIBILITY.md). Eagle still lacks sidecars.
