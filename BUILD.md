@@ -47,8 +47,8 @@ will reject the provisional body-contact intros because inclusion checks the ent
 From the **OSF Intimacy** repository, validate the actual Seduce payload with the production loader:
 
 ```powershell
-xmake build -P test/content -j 2 seduce-content-validate
-python tools/Verify-SeduceConversion.py "../OSF Seduce" --runtime-validator build/content-tests/seduce-content-validate.exe
+xmake build -P test/content -j 2 content-validate
+python tools/Verify-SeduceConversion.py "../OSF Seduce" --runtime-validator build/content-tests/content-validate.exe
 ```
 
 The Python check covers identities, entry declarations, existing assets, beats and conversion
