@@ -58,7 +58,7 @@ Function Play(string asId, Actor akBottom, Actor akTop, OSFTypes:SceneOptions ak
         return
     endif
     OSFIntimacyTypes:EncounterRequest req = NewRequest(akTop, akOpts)
-    req.SceneId = asId
+    req.NodeId = asId
     if asId == "osf_seduce_bridge" || asId == "osf_seduce_downdog"
         req.Progression = OSFIntimacy.PROGRESSION_MANUAL() ; interactive manual; auto fallback when OSF UI is unavailable
         req.Control = OSFIntimacy.CONTROL_PLAYER()
@@ -86,8 +86,9 @@ Function PlayTag(string asSubTag, Actor akBottom, Actor akTop, OSFTypes:SceneOpt
     endif
     OSFIntimacyTypes:EncounterRequest req = NewRequest(akTop, akOpts)
     req.Tags = asSubTag
+    req.InitialTags = "seduce.entry"
     if asSubTag == "bridge" || asSubTag == "downdog"
-        req.InitialTags = "seduce," + asSubTag
+        req.InitialTags = "seduce,seduce.entry," + asSubTag
         req.Progression = OSFIntimacy.PROGRESSION_MANUAL() ; interactive manual; auto fallback when OSF UI is unavailable
         req.Control = OSFIntimacy.CONTROL_PLAYER()
         req.Tags = "paired"
@@ -149,6 +150,7 @@ Function Random(Actor akBottom, Actor akTop, OSFTypes:SceneOptions akOpts = None
     endif
     OSFIntimacyTypes:EncounterRequest req = NewRequest(akTop, akOpts)
     req.Tags = "osf,seduce"
+    req.InitialTags = "seduce.entry"
     StartEncounter(akBottom, akTop, req, "Random")
 EndFunction
 

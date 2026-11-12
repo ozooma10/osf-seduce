@@ -4,8 +4,8 @@ OSF Seduce is a Starfield port of the **SAF/NAF Seduce** mod by **Gray User**, r
 
 The mod requires:
 
-- OSF Animation (https://github.com/ozooma10/osf-animation)
-- OSF Intimacy, the adult encounter layer over OSF Animation. Seduce starts its scenes as OSF Intimacy
+- OSF Animation 2.0 candidate (https://github.com/ozooma10/osf-animation).
+- Matching OSF Intimacy built for scene API 2.0/services API 4.0. Seduce starts its scenes as OSF Intimacy
   encounters and rewards companions on their climax events.
 
 ## Build
@@ -15,6 +15,20 @@ The mod requires:
 ```
 
 See `BUILD.md` for compile-only, deploy-only, and custom target examples.
+
+The Animation 2.0 migration uses global motion nodes and `EncounterRequest.NodeId`.
+The three original scene IDs remain the entry node IDs; interior nodes append
+`/build`, `/intense`, or `/climax`. Tag-based starts require `seduce.entry`, so
+they do not start midway through a sequence. Intimacy owns manual progression;
+the retired `allowManualHold` motion field is removed. Rebuild and install Seduce
+and Intimacy together, including their PEX, content, and UI/settings files.
+
+Run `python tools/verify-animation2.py` to verify the preserved entry IDs, authored
+timing/cues/routes, and semantic bindings. Bridge/Down Dog retain their existing
+Haters fit and anatomy/access requirements; configure those actors/providers in
+Intimacy before testing. Offline checks do not qualify saved VM migration or live
+playback. The old `Stage` debug helper controls a node's internal segments, not
+global-node jumps; use Intimacy navigation for the migrated sequence.
 
 ## In-Game Smoke Test
 

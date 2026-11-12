@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "osf.seduce.bridge-down-dog",
   "owner": "osf.seduce",
-  "revision": 1,
+  "revision": 2,
   "kind": "base",
   "vocabulary": {
     "osf.intimacy.core": 2
@@ -10,8 +10,7 @@
   "nodes": {
     "osf_seduce_bridge.intro": {
       "motion": {
-        "scene": "osf_seduce_bridge",
-        "node": "intro"
+        "node": "osf_seduce_bridge"
       },
       "roles": {
         "bottom": {
@@ -36,8 +35,7 @@
     },
     "osf_seduce_bridge.build": {
       "motion": {
-        "scene": "osf_seduce_bridge",
-        "node": "build"
+        "node": "osf_seduce_bridge/build"
       },
       "roles": {
         "bottom": {
@@ -69,8 +67,7 @@
     },
     "osf_seduce_bridge.intense": {
       "motion": {
-        "scene": "osf_seduce_bridge",
-        "node": "intense"
+        "node": "osf_seduce_bridge/intense"
       },
       "roles": {
         "bottom": {
@@ -102,8 +99,7 @@
     },
     "osf_seduce_bridge.climax": {
       "motion": {
-        "scene": "osf_seduce_bridge",
-        "node": "climax"
+        "node": "osf_seduce_bridge/climax"
       },
       "roles": {
         "bottom": {
@@ -135,8 +131,7 @@
     },
     "osf_seduce_downdog.intro": {
       "motion": {
-        "scene": "osf_seduce_downdog",
-        "node": "intro"
+        "node": "osf_seduce_downdog"
       },
       "roles": {
         "bottom": {
@@ -161,8 +156,7 @@
     },
     "osf_seduce_downdog.build": {
       "motion": {
-        "scene": "osf_seduce_downdog",
-        "node": "build"
+        "node": "osf_seduce_downdog/build"
       },
       "roles": {
         "bottom": {
@@ -194,8 +188,7 @@
     },
     "osf_seduce_downdog.intense": {
       "motion": {
-        "scene": "osf_seduce_downdog",
-        "node": "intense"
+        "node": "osf_seduce_downdog/intense"
       },
       "roles": {
         "bottom": {
@@ -227,8 +220,7 @@
     },
     "osf_seduce_downdog.climax": {
       "motion": {
-        "scene": "osf_seduce_downdog",
-        "node": "climax"
+        "node": "osf_seduce_downdog/climax"
       },
       "roles": {
         "bottom": {
