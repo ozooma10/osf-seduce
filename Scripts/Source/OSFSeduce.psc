@@ -61,7 +61,7 @@ Function Play(string asId, Actor akBottom, Actor akTop, OSFIntimacyTypes:Encount
     endif
     OSFIntimacyTypes:EncounterRequest req = NewRequest(akTop, akOpts)
     req.NodeId = asId
-    if asId == "osf_seduce_bridge/intro" || asId == "osf_seduce_downdog/intro"
+    if asId == "osf_seduce_bridge" || asId == "osf_seduce_downdog"
         req.Progression = OSFIntimacy.PROGRESSION_MANUAL() ; interactive manual; auto fallback when OSF UI is unavailable
         req.Control = OSFIntimacy.CONTROL_PLAYER()
         req.Tags = "paired"

@@ -29,7 +29,7 @@
           ]
         }
       ],
-      "id": "osf_seduce_bridge/intro",
+      "id": "osf_seduce_bridge",
       "loops": 1,
       "stages": [
         {
@@ -641,7 +641,7 @@
           ]
         }
       ],
-      "id": "osf_seduce_downdog/intro",
+      "id": "osf_seduce_downdog",
       "loops": 1,
       "stages": [
         {
@@ -1240,7 +1240,7 @@
     },
     {
       "name": "Seduce Eagle",
-      "id": "osf_seduce_eagle/intro",
+      "id": "osf_seduce_eagle",
       "loops": 1,
       "stages": [
         {
@@ -1306,6 +1306,18 @@
           "label": "Finish",
           "to": "osf_seduce_eagle/climax",
           "when": "advance"
+        }
+      ],
+      "roles": [
+        {
+          "name": "bottom"
+        },
+        {
+          "name": "top",
+          "equip": {
+            "male": "Robert S Body Replacer.esm|0x804",
+            "female": "Dick.esm|0x81D"
+          }
         }
       ],
       "tags": [
@@ -1396,6 +1408,18 @@
           "when": "advance"
         }
       ],
+      "roles": [
+        {
+          "name": "bottom"
+        },
+        {
+          "name": "top",
+          "equip": {
+            "male": "Robert S Body Replacer.esm|0x804",
+            "female": "Dick.esm|0x81D"
+          }
+        }
+      ],
       "tags": [
         "osf",
         "seduce",
@@ -1476,6 +1500,18 @@
           "label": "Finish",
           "to": "osf_seduce_eagle/climax",
           "when": "advance"
+        }
+      ],
+      "roles": [
+        {
+          "name": "bottom"
+        },
+        {
+          "name": "top",
+          "equip": {
+            "male": "Robert S Body Replacer.esm|0x804",
+            "female": "Dick.esm|0x81D"
+          }
         }
       ],
       "tags": [
@@ -1571,6 +1607,18 @@
           "to": "$end",
           "when": "advance",
           "default": true
+        }
+      ],
+      "roles": [
+        {
+          "name": "bottom"
+        },
+        {
+          "name": "top",
+          "equip": {
+            "male": "Robert S Body Replacer.esm|0x804",
+            "female": "Dick.esm|0x81D"
+          }
         }
       ],
       "tags": [

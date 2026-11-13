@@ -8,9 +8,9 @@
     "osf.intimacy.core": 2
   },
   "nodes": {
-    "osf_seduce_bridge/intro": {
+    "osf_seduce_bridge": {
       "motion": {
-        "node": "osf_seduce_bridge/intro"
+        "node": "osf_seduce_bridge"
       },
       "roles": {
         "bottom": {
@@ -163,9 +163,9 @@
         "autoGear": true
       }
     },
-    "osf_seduce_downdog/intro": {
+    "osf_seduce_downdog": {
       "motion": {
-        "node": "osf_seduce_downdog/intro"
+        "node": "osf_seduce_downdog"
       },
       "roles": {
         "bottom": {
