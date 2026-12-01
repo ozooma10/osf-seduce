@@ -48,6 +48,7 @@ for node_id, node in expected.items():
             }
             if "/" in node_id:
                 stage["contactAlignment"]["movingAxisBase"] = "intimacy.erect-base"
+                stage["contactAlignment"]["movingSupportBones"] = ["L_Calf", "R_Calf", "L_Toe", "R_Toe"]
 assert nodes == expected, "Migration changed authored timing, clips, cues, roles or routes"
 assert {n["id"] for n in motion["nodes"] if "seduce.entry" in n["tags"]} == {
     s["id"] for s in old["scenes"]}

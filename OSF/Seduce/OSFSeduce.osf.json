@@ -199,6 +199,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -394,6 +395,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -568,6 +570,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -842,6 +845,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -1037,6 +1041,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -1211,6 +1216,7 @@
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "movingAxisBase": "intimacy.erect-base",
+            "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
