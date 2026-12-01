@@ -44,9 +44,10 @@ for node_id, node in expected.items():
             stage["contactAlignment"] = {
                 "reference": {"role": 0, "landmark": landmark_ids[0]},
                 "moving": {"role": 1, "landmark": landmark_ids[1]},
-                "target": "clips", "window": [0, 1], "maxDistance": 0.2,
+                "target": "clips", "window": [0, 1], "maxDistance": 0,
             }
             if "/" in node_id:
+                stage["contactAlignment"]["maxDistance"] = 0.24
                 stage["contactAlignment"]["movingAxisBase"] = "intimacy.erect-base"
                 stage["contactAlignment"]["movingSupportBones"] = ["L_Calf", "R_Calf", "L_Toe", "R_Toe"]
 assert nodes == expected, "Migration changed authored timing, clips, cues, roles or routes"

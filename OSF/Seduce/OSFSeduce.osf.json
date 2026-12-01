@@ -47,7 +47,7 @@
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0
           },
           "clips": [
             "OSF/Seduce/Animations/bridge01bot.af",
@@ -202,7 +202,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/bridge02bot.af",
@@ -398,7 +398,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/bridge03bot.af",
@@ -573,7 +573,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/bridge03bot.af",
@@ -693,7 +693,7 @@
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0
           },
           "clips": [
             "OSF/Seduce/Animations/downdog01bot.af",
@@ -848,7 +848,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/downdog02bot.af",
@@ -1044,7 +1044,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/downdog03bot.af",
@@ -1219,7 +1219,7 @@
             "movingSupportBones": ["L_Calf", "R_Calf", "L_Toe", "R_Toe"],
             "target": "clips",
             "window": [0, 1],
-            "maxDistance": 0.2
+            "maxDistance": 0.24
           },
           "clips": [
             "OSF/Seduce/Animations/downdog03bot.af",
