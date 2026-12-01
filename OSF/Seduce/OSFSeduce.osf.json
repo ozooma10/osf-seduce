@@ -2,6 +2,7 @@
   "schema": 3,
   "name": "OSF Seduce Animations",
   "contactLandmarks": {
+    "intimacy.erect-base": {"bone": "C_Hips", "offset": [0.149304, -0.077180, 0]},
     "intimacy.vaginal-entrance": {"bone": "C_Hips", "offset": [0.180567, -0.021947, 1e-06]},
     "intimacy.erect-tip": {"bone": "C_Hips", "offset": [0.061037, -0.254941, -0.001976]}
   },
@@ -197,6 +198,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -391,6 +393,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -564,6 +567,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -837,6 +841,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -1031,6 +1036,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
@@ -1204,6 +1210,7 @@
           "contactAlignment": {
             "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
             "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "movingAxisBase": "intimacy.erect-base",
             "target": "clips",
             "window": [0, 1],
             "maxDistance": 0.2
