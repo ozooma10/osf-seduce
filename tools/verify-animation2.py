@@ -34,6 +34,18 @@ for scene in old["scenes"]:
             if edge["to"] != "$end":
                 edge["to"] = addresses[edge["to"]]
         expected[node["id"]] = node
+landmark_ids = ("intimacy.vaginal-entrance", "intimacy.erect-tip")
+assert set(motion["contactLandmarks"]) == set(landmark_ids)
+for marker in motion["contactLandmarks"].values():
+    assert marker["bone"] == "C_Hips" and len(marker["offset"]) == 3
+for node_id, node in expected.items():
+    if node_id.split("/")[0] in ("osf_seduce_bridge", "osf_seduce_downdog"):
+        for stage in node["stages"]:
+            stage["contactAlignment"] = {
+                "reference": {"role": 0, "landmark": landmark_ids[0]},
+                "moving": {"role": 1, "landmark": landmark_ids[1]},
+                "target": "clips", "window": [0, 1], "maxDistance": 0.2,
+            }
 assert nodes == expected, "Migration changed authored timing, clips, cues, roles or routes"
 assert {n["id"] for n in motion["nodes"] if "seduce.entry" in n["tags"]} == {
     s["id"] for s in old["scenes"]}

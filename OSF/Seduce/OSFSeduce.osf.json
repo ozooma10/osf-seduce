@@ -1,6 +1,10 @@
 {
   "schema": 3,
   "name": "OSF Seduce Animations",
+  "contactLandmarks": {
+    "intimacy.vaginal-entrance": {"bone": "C_Hips", "offset": [0.180567, -0.021947, 1e-06]},
+    "intimacy.erect-tip": {"bone": "C_Hips", "offset": [0.061037, -0.254941, -0.001976]}
+  },
   "roles": [
     {
       "name": "bottom"
@@ -37,6 +41,13 @@
             "intensity.low"
           ],
           "name": "Introduction",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/bridge01bot.af",
             "OSF/Seduce/Animations/bridge01top.af"
@@ -183,6 +194,13 @@
             "intensity.medium"
           ],
           "name": "Steady",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/bridge02bot.af",
             "OSF/Seduce/Animations/bridge02top.af"
@@ -370,6 +388,13 @@
             "intensity.high"
           ],
           "name": "Intense",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/bridge03bot.af",
             "OSF/Seduce/Animations/bridge03top.af"
@@ -536,6 +561,13 @@
             "intensity.high"
           ],
           "name": "Finishing",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/bridge03bot.af",
             "OSF/Seduce/Animations/bridge03top.af"
@@ -649,6 +681,13 @@
             "intensity.low"
           ],
           "name": "Introduction",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/downdog01bot.af",
             "OSF/Seduce/Animations/downdog01top.af"
@@ -795,6 +834,13 @@
             "intensity.medium"
           ],
           "name": "Steady",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/downdog02bot.af",
             "OSF/Seduce/Animations/downdog02top.af"
@@ -982,6 +1028,13 @@
             "intensity.high"
           ],
           "name": "Intense",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/downdog03bot.af",
             "OSF/Seduce/Animations/downdog03top.af"
@@ -1148,6 +1201,13 @@
             "intensity.high"
           ],
           "name": "Finishing",
+          "contactAlignment": {
+            "reference": {"role": 0, "landmark": "intimacy.vaginal-entrance"},
+            "moving": {"role": 1, "landmark": "intimacy.erect-tip"},
+            "target": "clips",
+            "window": [0, 1],
+            "maxDistance": 0.2
+          },
           "clips": [
             "OSF/Seduce/Animations/downdog03bot.af",
             "OSF/Seduce/Animations/downdog03top.af"
