@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "osf.seduce.bridge-down-dog",
   "owner": "osf.seduce",
-  "revision": 3,
+  "revision": 4,
   "kind": "base",
   "vocabulary": {
     "osf.intimacy.core": 2
@@ -31,6 +31,7 @@
       },
       "entryPose": "bridge",
       "exitPose": "bridge",
+      "playerCutEntry": true,
       "acts": [
         {
           "contact": [
@@ -186,6 +187,7 @@
       },
       "entryPose": "down_dog",
       "exitPose": "down_dog",
+      "playerCutEntry": true,
       "acts": [
         {
           "contact": [

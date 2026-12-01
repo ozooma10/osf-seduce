@@ -53,7 +53,9 @@ for node_id, node in expected.items():
 assert nodes == expected, "Migration changed authored timing, clips, cues, roles or routes"
 assert {n["id"] for n in motion["nodes"] if "seduce.entry" in n["tags"]} == {
     s["id"] for s in old["scenes"]}
-assert len(sidecar["nodes"]) == 8 and sidecar["revision"] == 3
+assert len(sidecar["nodes"]) == 8 and sidecar["revision"] == 4
+assert {node_id for node_id, semantic in sidecar["nodes"].items() if semantic.get("playerCutEntry") is True} == {
+    "osf_seduce_bridge", "osf_seduce_downdog"}
 for semantic in sidecar["nodes"].values():
     assert set(semantic["motion"]) == {"node"}
     node = nodes[semantic["motion"]["node"]]
