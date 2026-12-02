@@ -41,7 +41,7 @@ player's own, and the partner says when the player misses. The result is judged 
 partner's bar is when the finish begins: in Manual the player picks that moment, and in Auto the
 scene finishes when either bar fills. *Ask what they like* and *Hold back* are offered as
 actions. The affinity reward is paid once at the end and scales with the result; an encounter
-stopped before its finish pays nothing. Random, Eagle and the console helpers keep the original
+stopped before its finish pays nothing. Random and the console helpers keep the original
 flat reward per partner climax. Prompts and actions appear only with an OSF Intimacy UI that
 shows the owner channel.
 

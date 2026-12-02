@@ -48,6 +48,12 @@ refuses under the current mandatory-sidecar rule, and `Random` omits Eagle. This
 invent Eagle's contact, anatomy or pose semantics. Its motion and sound assets are unchanged;
 a separate reviewed conversion is required to restore Intimacy admission.
 
+Until then the two Eagle position choices are hidden in dialogue. Each requires the global
+`SeduceEagleEnabled` (001173), which is 0; [tools/esm/Hide-EagleChoice.py](tools/esm/Hide-EagleChoice.py)
+adds the global and the conditions. Restoring Eagle takes, in order: sidecars for its four nodes
+(roles, entry act, entry and exit poses), body alignment checked in game as Bridge and Down Dog
+had, an `eagle` position in the partner preference loop, and the global's default set to 1.
+
 ## Offline evidence
 
 - Seven conversion-validator regression tests passed.

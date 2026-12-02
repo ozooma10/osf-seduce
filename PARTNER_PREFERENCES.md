@@ -114,7 +114,7 @@ The earlier version of this rule scored whether the partner climaxed and whether
 within ten seconds. Seduce's finishing clips fire both climax cues a fraction of a second apart,
 so both were true every time a scene finished, and the bars decided nothing.
 
-Encounters that are not interactive (Random, Eagle, console helpers, no OSF UI) keep the old
+Encounters that are not interactive (Random, console helpers, no OSF UI) keep the old
 behaviour: the flat reward per partner climax.
 
 ## 4. Slice 1: Papyrus only (implemented)

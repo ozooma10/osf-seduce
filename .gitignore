@@ -12,3 +12,6 @@ private-assets-*.zip
 .esp_*.py
 .orig_*.py
 *.glb
+
+# Python bytecode from the tools
+__pycache__/
