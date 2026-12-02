@@ -490,7 +490,12 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     int handle = CurrentEncounter
     Actor partner = CurrentPartner
     CurrentEncounter = 0
-    if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED() || !FinishCaptured
+    if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED()
+        Debug.Notification(InterruptionMessage(akEvent.Reason))
+        Debug.Trace("OSFSeduce: encounter " + handle + " interrupted (" + akEvent.Reason + "); no reward")
+        return
+    endif
+    if !FinishCaptured
         Debug.Trace("OSFSeduce: encounter " + handle + " ended before its finish; no reward")
         return
     endif
@@ -526,6 +531,20 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
         Debug.Notification("You've learned what they like.")
     endif
     Debug.Trace("OSFSeduce: encounter " + handle + " score " + score + ", partner " + FinishPartner + ", player " + FinishPlayer + ", matched " + fraction)
+EndFunction
+
+; Why OSF Intimacy ended the encounter early, in the player's words (EncounterEvent.Reason on END).
+string Function InterruptionMessage(string asReason)
+    if asReason == "combat"
+        return "Interrupted: someone started a fight."
+    elseif asReason == "death"
+        return "Interrupted: someone involved died."
+    elseif asReason == "unloaded"
+        return "Interrupted: your partner is out of reach."
+    elseif asReason == "finisher-unavailable"
+        return "The scene couldn't reach its finish and stopped."
+    endif
+    return "The scene stopped unexpectedly."
 EndFunction
 
 ; --- partner records ----------------------------------------------------------

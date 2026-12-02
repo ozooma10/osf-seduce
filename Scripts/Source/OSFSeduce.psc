@@ -49,6 +49,12 @@ int Function StartEncounter(Actor akBottom, Actor akTop, OSFIntimacyTypes:Encoun
         Debug.Trace("OSFSeduce." + asWhat + ": encounter " + handle)
     else
         Debug.Trace("OSFSeduce." + asWhat + ": " + OSFIntimacy.RefusalName(handle) + " - " + OSFIntimacy.GetLastRefusal(Owner()))
+        ; Tell the player why nothing happened, instead of letting the conversation just end.
+        string hint = OSFIntimacy.GetLastRefusalHint(Owner())
+        if hint == ""
+            hint = "The scene couldn't start."
+        endif
+        Debug.Notification(hint)
     endif
     return handle
 EndFunction

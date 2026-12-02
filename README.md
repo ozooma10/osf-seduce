@@ -48,6 +48,10 @@ shows the owner channel.
 A companion who likes the player enough shows a **Seduce** choice beside Talk, which starts the
 same greeting as the Seduction Pheromone. The pheromone still works on anyone.
 
+When a start is refused, a notification says why, using OSF Intimacy's player-facing hint: for
+example that a body or access isn't set up in Intimacy's People page, or that someone involved
+is in combat. An encounter that OSF Intimacy interrupts also says why.
+
 With OSF Settings installed, **OSF Seduce** in the Settings menu turns the Seduce choice and the
 loop off, sets the affinity needed, and forgets what the player has learned about partners. The build imports OSF Settings' Papyrus sources from
 the sibling `OSF Settings` checkout.
