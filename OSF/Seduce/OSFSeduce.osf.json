@@ -1,5 +1,5 @@
 {
-  "schema": 3,
+  "schema": 2,
   "name": "OSF Seduce Animations",
   "contactLandmarks": {
     "intimacy.erect-base": {"bone": "C_Hips", "offset": [0.149304, -0.077180, 0]},
