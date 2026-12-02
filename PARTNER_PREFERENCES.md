@@ -64,18 +64,27 @@ The player's own bar fills at ×1.0, so these rates say whether the partner is g
 behind. At ×0.25 a bar needs about six minutes at medium intensity, so waiting alone does not
 get a partner there.
 
-**Prompts.** Evaluated on Intimacy events (begin, stage, change, control, and excitement
-crossings), never on a timer. A missed preference produces a hint, at most one every 8 seconds,
-shown for 6. Once a preference is known, its hint also names it: "Slower… (they like it slow)".
-Crossing 50 and 75 while both match produces a positive line.
+**Prompts.** Evaluated on every Intimacy event (stage, change, control, excitement crossings)
+and on a five-second timer that runs from the start of the encounter until its finish begins.
+The partner stays quiet during the introduction and the finishing clip; outside Seduce's own
+clips they always talk. Each prompt shows for six seconds.
 
-| Situation | Prompt | Tone |
-|---|---|---|
-| Too fast | "Slower…" | negative |
-| Too slow | "Faster." | negative |
-| Wrong position, wants `down_dog` | "Turn me around." | negative |
-| Wrong position, wants `bridge` | "I want to see you." | negative |
-| Both match, excitement rising | "Just like that." / "Don't stop." | positive |
+- **A fix is confirmed at once.** When a preference that was missed at the previous evaluation
+  is matched now, the partner says a positive line straight away (at most one every 2 seconds).
+- **A miss is repeated** at most every 10 seconds while it lasts. Speed is asked for first, then
+  position. Once a preference is known, its hint also names it: "Slower… (they like it slow)".
+- **Praise** comes when both match and the partner's bar crosses 50 or 75 on the way up.
+
+Position lines depend on whether the partner holds the `top` role, read at the start and after
+each activity change.
+
+| Situation | Partner below | Partner on top | Tone |
+|---|---|---|---|
+| Too fast | "Slower…" | "Slower…" | negative |
+| Too slow | "Faster." | "Faster." | negative |
+| Wrong position, wants `down_dog` | "Turn me around." | "Turn around for me." | negative |
+| Wrong position, wants `bridge` | "I want to see you." | "Lie back. I want to see you." | negative |
+| A missed preference was just fixed, or both match and the bar is rising | "Yes... better." / "Don't stop." / "Mm, that's it." / "Just like that.", in rotation | same | positive |
 
 **Actions.**
 

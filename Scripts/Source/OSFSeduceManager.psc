@@ -48,6 +48,11 @@ bool CurrentInteractive = false  ; the owner channel accepted our actions
 Actor CurrentPartner
 float CurrentSpeed = 1.0
 string CurrentPose = ""
+string CurrentNode = ""           ; global motion node as of the latest event
+bool PartnerOnTop = false         ; the partner holds the "top" role, so lines are phrased from above
+bool HaveEvaluated = false        ; a first evaluation happened, so a fix can be confirmed
+bool LastSpeedOk = true           ; the previous evaluation's results, to notice a fix
+bool LastPoseMissed = false
 float LastEvalTime = 0.0
 bool LastMatchedAll = false
 float MatchedSeconds = 0.0       ; unpaused seconds with every preference matched
@@ -296,6 +301,10 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
     CurrentPartner = partner
     CurrentSpeed = akEvent.Speed
     CurrentPose = akEvent.EntryPose
+    CurrentNode = akEvent.Node
+    HaveEvaluated = false
+    LastSpeedOk = true
+    LastPoseMissed = false
     LastEvalTime = Utility.GetCurrentRealTime()
     LastMatchedAll = false
     MatchedSeconds = 0.0
@@ -315,8 +324,38 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
         return
     endif
     OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "hold", "Hold back", true)
+    PartnerOnTop = PartnerRole() == "top"
     Evaluate(false)
+    StartTimer(5.0, 1)
 EndFunction
+
+; The partner's role in the current encounter, "" when it cannot be read.
+string Function PartnerRole()
+    Actor[] cast = OSFIntimacy.GetEncounterCast(CurrentEncounter)
+    string[] roles = OSFIntimacy.GetEncounterRoles(CurrentEncounter)
+    int i = cast.Find(CurrentPartner)
+    if i >= 0 && i < roles.Length
+        return roles[i]
+    endif
+    return ""
+EndFunction
+
+; Every five seconds while the player's encounter runs: re-read the bars and evaluate, so the partner reacts
+; between Intimacy's events, which arrive only on stage changes, controls and 25-point bar crossings.
+Event OnTimer(int aiTimerID)
+    if aiTimerID != 1 || CurrentEncounter == 0 || !CurrentInteractive || FinishCaptured
+        return
+    endif
+    Accumulate()
+    LastPartnerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, CurrentPartner), 0.0)
+    LastPlayerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, Game.GetPlayer()), 0.0)
+    if IsFinishingNode(CurrentNode)
+        CaptureFinish(LastPartnerBar, LastPlayerBar)
+        return
+    endif
+    Evaluate(false)
+    StartTimer(5.0, 1)
+EndEvent
 
 Function OnTrackedEvent(OSFIntimacyTypes:EncounterEvent akEvent)
     int type = akEvent.Type
@@ -334,6 +373,12 @@ Function OnTrackedEvent(OSFIntimacyTypes:EncounterEvent akEvent)
         ; node is judged on the bars as of the event before this one.
         CaptureFinish(LastPartnerBar, LastPlayerBar)
         return
+    endif
+    if akEvent.Node != ""
+        CurrentNode = akEvent.Node
+    endif
+    if type == OSFIntimacy.EVENT_CHANGE()
+        PartnerOnTop = PartnerRole() == "top"  ; roles can rebind when the activity changes
     endif
     LastPartnerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, CurrentPartner), 0.0)
     LastPlayerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, Game.GetPlayer()), 0.0)
@@ -359,6 +404,11 @@ bool Function IsFinishingNode(string asNode)
     return asNode == "osf_seduce_bridge/climax" || asNode == "osf_seduce_downdog/climax" || asNode == "osf_seduce_eagle/climax"
 EndFunction
 
+; Seduce's introductions. The partner stays quiet in them: nothing has happened yet to react to.
+bool Function IsIntroNode(string asNode)
+    return asNode == "osf_seduce_bridge" || asNode == "osf_seduce_downdog" || asNode == "osf_seduce_eagle"
+EndFunction
+
 ; Fixes the bars the result is judged on, once, and stops shaping the partner's bar.
 Function CaptureFinish(float afPartner, float afPlayer)
     if FinishCaptured
@@ -367,6 +417,7 @@ Function CaptureFinish(float afPartner, float afPlayer)
     FinishCaptured = true
     FinishPartner = afPartner
     FinishPlayer = afPlayer
+    CancelTimer(1)
     LastMatchedAll = false
     OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, OSFSeduce.Owner(), 1.0)
     Debug.Trace("OSFSeduce: finish began with partner " + afPartner + ", player " + afPlayer)
@@ -416,8 +467,23 @@ Function Evaluate(bool abRising)
     OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, rate)
     LastMatchedAll = allMatched
 
+    ; A preference that was missed at the previous evaluation and is matched now: the player just fixed it.
+    bool fixed = HaveEvaluated && ((!LastSpeedOk && speedOk) || (LastPoseMissed && !poseMissed))
+    HaveEvaluated = true
+    LastSpeedOk = speedOk
+    LastPoseMissed = poseMissed
+    if IsIntroNode(CurrentNode) || IsFinishingNode(CurrentNode)
+        return
+    endif
+
     float now = Utility.GetCurrentRealTime()
-    if now - LastHintTime < 8.0
+    if fixed
+        if now - LastHintTime >= 2.0
+            Say(PositiveLineText(), 1, now)
+        endif
+        return
+    endif
+    if now - LastHintTime < 10.0
         return
     endif
     if !speedOk
@@ -430,22 +496,42 @@ Function Evaluate(bool abRising)
         endif
         Say(hint, 2, now)
     elseif poseMissed
-        string hint = "\"I want to see you.\""
-        if wantPose == 1
-            hint = "\"Turn me around.\""
-        endif
+        string hint = PoseHint(wantPose)
         if KnowsPose(slot)
             hint += " (" + PoseWord(wantPose) + ")"
         endif
         Say(hint, 2, now)
     elseif abRising && allMatched
-        string line = "\"Just like that.\""
-        if PositiveLine % 2 == 1
-            line = "\"Don't stop.\""
-        endif
-        PositiveLine += 1
-        Say(line, 1, now)
+        Say(PositiveLineText(), 1, now)
     endif
+EndFunction
+
+; What the partner says to ask for the other position, phrased for whether they are on top or below.
+string Function PoseHint(int aiWantPose)
+    if aiWantPose == 1
+        if PartnerOnTop
+            return "\"Turn around for me.\""
+        endif
+        return "\"Turn me around.\""
+    endif
+    if PartnerOnTop
+        return "\"Lie back. I want to see you.\""
+    endif
+    return "\"I want to see you.\""
+EndFunction
+
+; Encouragement, rotating so it does not repeat back to back.
+string Function PositiveLineText()
+    PositiveLine += 1
+    int pick = PositiveLine % 4
+    if pick == 0
+        return "\"Just like that.\""
+    elseif pick == 1
+        return "\"Yes... better.\""
+    elseif pick == 2
+        return "\"Don't stop.\""
+    endif
+    return "\"Mm, that's it.\""
 EndFunction
 
 Function Say(string asText, int aiTone, float afNow)
@@ -490,6 +576,7 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     int handle = CurrentEncounter
     Actor partner = CurrentPartner
     CurrentEncounter = 0
+    CancelTimer(1)
     if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED()
         Debug.Notification(InterruptionMessage(akEvent.Reason))
         Debug.Trace("OSFSeduce: encounter " + handle + " interrupted (" + akEvent.Reason + "); no reward")
