@@ -9,9 +9,6 @@
   },
   "nodes": {
     "osf_seduce_bridge": {
-      "motion": {
-        "node": "osf_seduce_bridge"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -54,9 +51,6 @@
       }
     },
     "osf_seduce_bridge/build": {
-      "motion": {
-        "node": "osf_seduce_bridge/build"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -91,9 +85,6 @@
       }
     },
     "osf_seduce_bridge/intense": {
-      "motion": {
-        "node": "osf_seduce_bridge/intense"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -128,9 +119,6 @@
       }
     },
     "osf_seduce_bridge/climax": {
-      "motion": {
-        "node": "osf_seduce_bridge/climax"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -165,9 +153,6 @@
       }
     },
     "osf_seduce_downdog": {
-      "motion": {
-        "node": "osf_seduce_downdog"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -210,9 +195,6 @@
       }
     },
     "osf_seduce_downdog/build": {
-      "motion": {
-        "node": "osf_seduce_downdog/build"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -247,9 +229,6 @@
       }
     },
     "osf_seduce_downdog/intense": {
-      "motion": {
-        "node": "osf_seduce_downdog/intense"
-      },
       "roles": {
         "bottom": {
           "requires": [
@@ -284,9 +263,6 @@
       }
     },
     "osf_seduce_downdog/climax": {
-      "motion": {
-        "node": "osf_seduce_downdog/climax"
-      },
       "roles": {
         "bottom": {
           "requires": [

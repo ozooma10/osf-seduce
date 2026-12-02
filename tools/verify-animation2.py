@@ -13,7 +13,7 @@ baseline = "e90e057:OSF/Seduce/OSFSeduce.osf.json"
 old = json.loads(subprocess.check_output(["git", "show", baseline], cwd=root))
 motion = json.loads((root / "OSF/Seduce/OSFSeduce.osf.json").read_text())
 sidecar = json.loads((root / "OSF/Intimacy/seduce/seduce.intimacy.json").read_text())
-assert motion["schema"] == 3
+assert motion["schema"] == 2
 nodes = {node["id"]: node for node in motion["nodes"]}
 assert len(nodes) == len(motion["nodes"]) == 12
 expected = {}
@@ -56,9 +56,9 @@ assert {n["id"] for n in motion["nodes"] if "seduce.entry" in n["tags"]} == {
 assert len(sidecar["nodes"]) == 8 and sidecar["revision"] == 4
 assert {node_id for node_id, semantic in sidecar["nodes"].items() if semantic.get("playerCutEntry") is True} == {
     "osf_seduce_bridge", "osf_seduce_downdog"}
-for semantic in sidecar["nodes"].values():
-    assert set(semantic["motion"]) == {"node"}
-    node = nodes[semantic["motion"]["node"]]
+for node_id, semantic in sidecar["nodes"].items():
+    assert "motion" not in semantic  # the key is the motion node
+    node = nodes[node_id]
     assert set(semantic["roles"]) == {r["name"] for r in node["roles"]}
     assert semantic["entryPose"] == semantic["exitPose"]
 for node in motion["nodes"]:

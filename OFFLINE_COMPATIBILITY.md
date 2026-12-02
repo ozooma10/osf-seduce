@@ -6,8 +6,8 @@ in game during this pass.
 
 ## Source changes
 
-- All eight sidecar keys equal their global `motion.node` identity, with case-insensitive
-  lookup and duplicate detection.
+- All eight sidecar keys are the global motion node IDs, with case-insensitive
+  lookup and duplicate detection. The separate `motion` binding is retired.
 - Sidecar revision 3 adds direct `body` + `body` contact, top to bottom, at `slow` pace to
   `osf_seduce_bridge/intro` and `osf_seduce_downdog/intro`. All other declarations and the
   Intimacy-owned equipment policy are preserved.
