@@ -99,11 +99,11 @@ each activity change.
 P = the partner's bar when the finish began, 0 to 100
 score = 0.3 + 1.2 × P / 100
       + 0.5 when both bars were at 85 or more ("together")
-affinity += SeduceAffinityIncreaseGlobal × score       (0.3× to 2.0× the old per-climax amount)
+affinity += SeduceAffinityIncreaseGlobal × score × preferenceAffinityPercent / 100
 anger    -= SeduceAngerLevelDecreaseGlobal × score
 ```
 
-| Partner's bar at the finish | Result | Affinity at 25 |
+| Partner's bar at the finish | Result | Affinity at 25 points and 100% |
 |---|---|---|
 | under 50 | Left wanting; they decline the Seduce choice for a game day | 7.5 to 22 |
 | 50 to 84 | Content, but wasn't there yet | 22.5 to 33 |
@@ -123,8 +123,8 @@ The earlier version of this rule scored whether the partner climaxed and whether
 within ten seconds. Seduce's finishing clips fire both climax cues a fraction of a second apart,
 so both were true every time a scene finished, and the bars decided nothing.
 
-Encounters that are not interactive (Random, console helpers, no OSF UI) keep the old
-behaviour: the flat reward per partner climax.
+Encounters without partner preferences give a flat reward per partner climax.
+The affinity gain is `SeduceAffinityIncreaseGlobal × flatAffinityPercent / 100`.
 
 ## 4. Slice 1: Papyrus only (implemented)
 
@@ -151,6 +151,11 @@ The terminal switch became an OSF Settings page instead, so it needs no ESM reco
 |---|---|
 | **Use partner preferences** (on) | At the start of each interactive encounter, this enables preference hints, actions and a reward based on the partner's excitement at the finish. With it off, each partner climax gives a fixed reward. Changes during an encounter apply to the next one. |
 | **Forget learned preferences** | Clears learned speeds and positions for every partner in the current save. Partners keep their preferences and any wait before their next invitation. |
+| **With partner preferences (%)** (100) | Multiplies the affinity earned from the encounter result. |
+| **Per climax without preferences (%)** (100) | Multiplies the flat affinity gain for each partner climax. This also applies to non-interactive encounters. |
+
+Both affinity sliders range from 0% to 400% and apply when a reward is paid. At 0% that
+mode awards no affinity. Anger relief follows its own terminal settings and the encounter score.
 
 The manager registers for changes and the action on init and after every load. Without OSF
 Settings the loop stays on. Seduce's build now imports `OSF Settings\data\Scripts\Source` and

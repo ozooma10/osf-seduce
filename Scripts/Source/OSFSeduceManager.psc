@@ -40,6 +40,8 @@ int[] PartnerMet          ; finished interactive encounters
 int PartnerCount = 0
 bool PreferencesEnabled = true  ; OSF Settings "preferences"; off = the original flat reward
 bool InviteEnabled = true       ; OSF Settings "invite"; off = the pheromone is the only way in
+float PreferenceAffinityMultiplier = 1.0
+float FlatAffinityMultiplier = 1.0
 float[] PartnerDeclineUntil     ; game time (days) until which this partner turns an invite down
 
 ; --- the one tracked encounter (the player's current Seduce encounter) --------
@@ -117,6 +119,9 @@ EndFunction
 
 Function InitializeSettings()
     ApplyInvitePerk()
+    ; Quest variables survive a load even when the player has since removed OSF Settings.
+    PreferenceAffinityMultiplier = 1.0
+    FlatAffinityMultiplier = 1.0
     if !OSFSettings.IsReady()
         return
     endif
@@ -129,6 +134,8 @@ EndFunction
 Function ReadSettings()
     PreferencesEnabled = OSFSettings.GetBool(SettingsId(), "preferences", true)
     InviteEnabled = OSFSettings.GetBool(SettingsId(), "invite", true)
+    PreferenceAffinityMultiplier = OSFSettings.GetInt(SettingsId(), "preferenceAffinityPercent", 100) / 100.0
+    FlatAffinityMultiplier = OSFSettings.GetInt(SettingsId(), "flatAffinityPercent", 100) / 100.0
     if SeduceWillingAffinity
         SeduceWillingAffinity.SetValue(OSFSettings.GetInt(SettingsId(), "willingAffinity", 300) as float)
     endif
@@ -209,16 +216,17 @@ Function RewardClimax(OSFIntimacyTypes:EncounterEvent akEvent)
 EndFunction
 
 Function ApplyRelationshipReward(Actor akNPC, float afScale = 1.0)
-    if afScale <= 0.0
-        return
-    endif
-    if SeduceChangeAffinityGlobal.GetValue() == 1.0 && COM_Affinity
-        float gain = SeduceAffinityIncreaseGlobal.GetValue() * afScale
+    ApplyRelationshipChanges(akNPC, afScale * FlatAffinityMultiplier, afScale)
+EndFunction
+
+Function ApplyRelationshipChanges(Actor akNPC, float afAffinityScale, float afAngerScale)
+    if afAffinityScale > 0.0 && SeduceChangeAffinityGlobal.GetValue() == 1.0 && COM_Affinity
+        float gain = SeduceAffinityIncreaseGlobal.GetValue() * afAffinityScale
         akNPC.SetValue(COM_Affinity, akNPC.GetValue(COM_Affinity) + gain)
         Debug.Trace("OSFSeduce: +" + gain + " affinity on " + akNPC)
     endif
-    if SeduceChangeAngerLevelGlobal.GetValue() == 1.0 && COM_AngerLevel
-        float relief = SeduceAngerLevelDecreaseGlobal.GetValue() * afScale
+    if afAngerScale > 0.0 && SeduceChangeAngerLevelGlobal.GetValue() == 1.0 && COM_AngerLevel
+        float relief = SeduceAngerLevelDecreaseGlobal.GetValue() * afAngerScale
         akNPC.SetValue(COM_AngerLevel, akNPC.GetValue(COM_AngerLevel) - relief)
         Debug.Trace("OSFSeduce: -" + relief + " anger on " + akNPC)
     endif
@@ -282,8 +290,6 @@ EndFunction
 ; A new Seduce encounter. It is tracked when the player and one partner are in it; it runs the loop
 ; when the owner channel accepts our actions, which Intimacy allows only for interactive encounters.
 Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
-    CurrentEncounter = 0
-    CurrentInteractive = false
     Actor player = Game.GetPlayer()
     Actor[] cast = OSFIntimacy.GetEncounterCast(akEvent.Encounter)
     Actor partner = None
@@ -298,8 +304,9 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
         i += 1
     endwhile
     if !hasPlayer || !partner
-        return
+        return  ; an NPC-only encounter uses flat rewards alongside the player's tracked encounter
     endif
+    CurrentInteractive = false
     CurrentEncounter = akEvent.Encounter
     CurrentPartner = partner
     CurrentSpeed = akEvent.Speed
@@ -595,7 +602,7 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     if together
         score += 0.5
     endif
-    ApplyRelationshipReward(partner, score)
+    ApplyRelationshipChanges(partner, score * PreferenceAffinityMultiplier, score)
     int slot = PartnerSlot(partner)
     if slot >= 0
         PartnerMet[slot] = PartnerMet[slot] + 1

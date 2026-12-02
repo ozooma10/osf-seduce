@@ -57,6 +57,11 @@ and how much affinity it takes. Under **During encounters**, you can turn partne
 preferences on or off for your next encounter, or forget what you've learned about all partners
 in the current save.
 
+Under **Affinity gain**, set the reward separately for encounters with partner preferences and
+for each partner climax without preferences. Both sliders run from 0% to 400% of the reward
+set on the companion terminal. For example, with the usual 25 points per climax, 50% gives
+12.5 points and 200% gives 50. Set either slider to 0% to turn off affinity gain for that mode.
+
 ## In-Game Smoke Test
 
 Enable this mod and OSF Animation in MO2, launch through SFSE, then use the console:

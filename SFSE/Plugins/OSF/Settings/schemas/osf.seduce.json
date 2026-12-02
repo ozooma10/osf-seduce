@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/ozooma10/osf-settings/refs/heads/main/sdk/osf-settings.schema.json",
   "schemaVersion": 1,
   "title": "OSF Seduce",
-  "description": "Choose when Seduce appears beside Talk and how partners react during encounters.",
+  "description": "Choose when Seduce appears beside Talk, how partners react, and how much affinity they gain.",
   "groups": {
     "Invitations": [
       {
@@ -36,6 +36,26 @@
         "label": "Forget learned preferences",
         "hint": "Clear what you've learned about every partner in this save. You can learn their preferences again.",
         "confirmation": "Forget what you've learned about all partners in this save?"
+      }
+    ],
+    "Affinity gain": [
+      {
+        "key": "preferenceAffinityPercent",
+        "type": "int",
+        "label": "With partner preferences (%)",
+        "hint": "At 100%, the reward follows your partner's excitement at the finish and the affinity amount on the companion terminal. Set to 50% for half or 0% for none.",
+        "default": 100,
+        "min": 0,
+        "max": 400
+      },
+      {
+        "key": "flatAffinityPercent",
+        "type": "int",
+        "label": "Per climax without preferences (%)",
+        "hint": "Applies when preferences are off or the encounter is non-interactive. With the terminal's usual 25 points per partner climax, 200% gives 50 points. Set to 0% for none.",
+        "default": 100,
+        "min": 0,
+        "max": 400
       }
     ]
   }
