@@ -13,10 +13,10 @@ Usage:
   python tools/esm/Add-InvitePerk.py [--input OSFSeduce.esm] [--output OSFSeduce.esm]
       [--spriggit <Spriggit.CLI.exe>] [--data <Starfield Data folder>]
 """
-import argparse, os, shutil, subprocess, sys, tempfile
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spriggit_edit import QUEST, replace_once, run, write
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PACKAGE_VERSION = "0.40.1"
 COM_AFFINITY = 0x000A1B80  # Starfield.esm actor value; conditions store it as a raw form ID
 
 GLOBAL_INVITED = """FormKey: 001170:OSFSeduce.esm
@@ -152,61 +152,18 @@ QUEST_TAIL_NEW = QUEST_TAIL_OLD + """    - MutagenObjectType: ScriptObjectProper
 """
 
 
-def spriggit(exe, *args):
-    result = subprocess.run([exe, *args], capture_output=True, text=True)
-    if result.returncode != 0:
-        sys.exit("Spriggit failed:\n" + result.stdout[-3000:] + result.stderr[-3000:])
+MARKER = os.path.join("Perks", "SeduceInvitePerk - 001172_OSFSeduce.esm.yaml")
 
 
-def replace_once(path, old, new):
-    with open(path, encoding="utf-8", newline="") as handle:
-        text = handle.read()
-    crlf = "\r\n" in text
-    text = text.replace("\r\n", "\n")
-    if text.count(old) != 1:
-        sys.exit(f"{os.path.basename(path)}: expected exactly one match for the block starting {old.splitlines()[1]!r}")
-    text = text.replace(old, new)
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(text.replace("\n", "\r\n") if crlf else text)
-
-
-def write(path, text):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(text)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--input", default=os.path.join(ROOT, "OSFSeduce.esm"))
-    parser.add_argument("--output", default=os.path.join(ROOT, "OSFSeduce.esm"))
-    parser.add_argument("--spriggit", default=os.path.join(os.path.dirname(ROOT), "Tools", "Spriggit", "Spriggit.CLI.exe"))
-    parser.add_argument("--data", default=r"C:\Program Files (x86)\Steam\steamapps\common\Starfield\Data")
-    args = parser.parse_args()
-
-    work = tempfile.mkdtemp(prefix="osfseduce-esm-")
-    try:
-        tree = os.path.join(work, "yaml")
-        spriggit(args.spriggit, "serialize", "--InputPath", args.input, "--OutputPath", tree, "--GameRelease", "Starfield",
-                 "--PackageName", "Spriggit.Yaml", "--PackageVersion", PACKAGE_VERSION, "--DataFolder", args.data)
-        perk = os.path.join(tree, "Perks", "SeduceInvitePerk - 001172_OSFSeduce.esm.yaml")
-        if os.path.exists(perk):
-            print("The invite perk is already present; nothing to do.")
-            return
-        quest = os.path.join(tree, "Quests", "SeduceMainQuest - 000819_OSFSeduce.esm")
-        write(os.path.join(tree, "Globals", "SeduceInvited - 001170_OSFSeduce.esm.yaml"), GLOBAL_INVITED)
-        write(os.path.join(tree, "Globals", "SeduceWillingAffinity - 001171_OSFSeduce.esm.yaml"), GLOBAL_WILLING)
-        write(perk, PERK)
-        replace_once(os.path.join(quest, "Scenes", "SeduceMainQuest_Scene01_Greet - 000823_OSFSeduce.esm.yaml"), SCENE_OLD, SCENE_NEW)
-        replace_once(os.path.join(quest, "RecordData.yaml"), QUEST_OLD, QUEST_NEW)
-        replace_once(os.path.join(quest, "RecordData.yaml"), QUEST_TAIL_OLD, QUEST_TAIL_NEW)
-        built = os.path.join(work, "OSFSeduce.esm")
-        spriggit(args.spriggit, "deserialize", "--InputPath", tree, "--OutputPath", built, "--DataFolder", args.data)
-        shutil.copyfile(built, args.output)
-        print(f"Wrote {args.output}")
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+def edit(tree):
+    quest = os.path.join(tree, QUEST)
+    write(os.path.join(tree, "Globals", "SeduceInvited - 001170_OSFSeduce.esm.yaml"), GLOBAL_INVITED)
+    write(os.path.join(tree, "Globals", "SeduceWillingAffinity - 001171_OSFSeduce.esm.yaml"), GLOBAL_WILLING)
+    write(os.path.join(tree, MARKER), PERK)
+    replace_once(os.path.join(quest, "Scenes", "SeduceMainQuest_Scene01_Greet - 000823_OSFSeduce.esm.yaml"), SCENE_OLD, SCENE_NEW)
+    replace_once(os.path.join(quest, "RecordData.yaml"), QUEST_OLD, QUEST_NEW)
+    replace_once(os.path.join(quest, "RecordData.yaml"), QUEST_TAIL_OLD, QUEST_TAIL_NEW)
 
 
 if __name__ == "__main__":
-    main()
+    run(__doc__.splitlines()[0], MARKER, edit)
