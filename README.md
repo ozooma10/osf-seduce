@@ -32,6 +32,17 @@ Intimacy before testing. Offline checks do not qualify saved VM migration or liv
 playback. The old `Stage` debug helper controls a node's internal segments, not
 global-node jumps; use Intimacy navigation for the migrated sequence.
 
+## Partner preferences
+
+Bridge and Down Dog started from dialogue are interactive encounters, and they run the partner
+preference loop described in [PARTNER_PREFERENCES.md](PARTNER_PREFERENCES.md). Each partner
+prefers a speed and a position. Matching them speeds up the partner's excitement, and the partner
+says when the player misses. *Ask what they like* and *Hold back* are offered as actions. The
+affinity reward is paid once at the end and scales with how well the player did. Switching the
+encounter to Auto turns the loop off and keeps the original flat reward per partner climax, as do
+Random, Eagle and the console helpers. Prompts and actions appear only with an OSF Intimacy UI
+that shows the owner channel.
+
 ## In-Game Smoke Test
 
 Enable this mod and OSF Animation in MO2, launch through SFSE, then use the console:

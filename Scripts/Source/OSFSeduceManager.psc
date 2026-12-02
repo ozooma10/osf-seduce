@@ -20,6 +20,34 @@ GlobalVariable Property SeduceLoopScale Auto         ; scene length multiplier (
 ActorValue Property COM_Affinity Auto
 ActorValue Property COM_AngerLevel Auto
 
+; --- partner preferences (PARTNER_PREFERENCES.md) ------------------------------
+; Saved with this quest. Arrays are created once with 128 slots, Papyrus's array limit.
+; Speeds: 0 slow, 1 steady, 2 fast. Positions: 0 bridge, 1 down_dog.
+Actor[] Partners          ; partner per slot; None = free
+int[] PartnerSpeed
+int[] PartnerPose
+bool[] PartnerKnowsSpeed  ; the player has learned this partner's speed
+bool[] PartnerKnowsPose
+int[] PartnerMet          ; finished interactive encounters
+int PartnerCount = 0
+
+; --- the one tracked encounter (the player's current Seduce encounter) --------
+int CurrentEncounter = 0
+bool CurrentInteractive = false  ; the owner channel accepted our actions
+Actor CurrentPartner
+float CurrentSpeed = 1.0
+bool CurrentAutomatic = true
+string CurrentPose = ""
+float LastEvalTime = 0.0
+bool LastMatchedAll = false
+float MatchedSeconds = 0.0       ; active, non-Auto seconds with every preference matched
+float CountedSeconds = 0.0       ; active, non-Auto seconds
+float LastHintTime = -100.0
+int LastPartnerBucket = 0        ; partner excitement / 25, for rising crossings
+int PositiveLine = 0
+bool AskUsed = false
+bool HoldingBack = false
+
 ; ---------------------------------------------------------------------------
 ; Lifecycle
 ; ---------------------------------------------------------------------------
@@ -34,6 +62,7 @@ EndEvent
 ; Every subsequent game load: the DLL forgot our callbacks, so re-register.
 Event Actor.OnPlayerLoadGame(Actor akSender)
     Debug.Trace("OSFSeduce: OnPlayerLoadGame")
+    CurrentEncounter = 0  ; encounters never survive a load, and no END is sent
     RegisterCallbacks()
 EndEvent
 
@@ -44,7 +73,9 @@ Function RegisterCallbacks()
     if iEncounterToken
         OSFIntimacy.UnregisterEncounterCallback(iEncounterToken)
     endif
-    iEncounterToken = OSFIntimacy.RegisterEncounterCallback(self, "OnEncounterEvent", OSFSeduce.Owner(), OSFIntimacy.EVENT_CLIMAX())
+    int mask = OSFIntimacy.EVENT_BEGIN() + OSFIntimacy.EVENT_STAGE() + OSFIntimacy.EVENT_CHANGE() + OSFIntimacy.EVENT_CLIMAX() \
+        + OSFIntimacy.EVENT_END() + OSFIntimacy.EVENT_EXCITEMENT() + OSFIntimacy.EVENT_CONTROL() + OSFIntimacy.EVENT_ACTION()
+    iEncounterToken = OSFIntimacy.RegisterEncounterCallback(self, "OnEncounterEvent", OSFSeduce.Owner(), mask)
     if !iEncounterToken
         Debug.Trace("OSFSeduce: could not register for OSF Intimacy events; is OSF Intimacy installed?")
     endif
@@ -54,12 +85,29 @@ EndFunction
 ; Policy layer (instance methods -- can read Properties / GlobalVariables)
 ; ---------------------------------------------------------------------------
 
-; A partner climaxed. Content names the role on its climax cue, so ActorRef is that participant;
-; content without one rewards every non-player participant once per climax.
+; Interactive player encounters run the preference loop and are rewarded once at END. Every other
+; Seduce encounter keeps the original rule: a flat reward per partner climax.
 Function OnEncounterEvent(OSFIntimacyTypes:EncounterEvent akEvent)
-    if akEvent.Type != OSFIntimacy.EVENT_CLIMAX()
+    int type = akEvent.Type
+    if type == OSFIntimacy.EVENT_BEGIN()
+        BeginTracking(akEvent)
         return
     endif
+    if akEvent.Encounter == CurrentEncounter && CurrentInteractive
+        OnTrackedEvent(akEvent)
+        return
+    endif
+    if akEvent.Encounter == CurrentEncounter && type == OSFIntimacy.EVENT_END()
+        CurrentEncounter = 0
+    endif
+    if type == OSFIntimacy.EVENT_CLIMAX()
+        RewardClimax(akEvent)
+    endif
+EndFunction
+
+; A partner climaxed. Content names the role on its climax cue, so ActorRef is that participant;
+; content without one rewards every non-player participant once per climax.
+Function RewardClimax(OSFIntimacyTypes:EncounterEvent akEvent)
     Actor player = Game.GetPlayer()
     if akEvent.ActorRef
         if akEvent.ActorRef != player
@@ -77,15 +125,374 @@ Function OnEncounterEvent(OSFIntimacyTypes:EncounterEvent akEvent)
     endwhile
 EndFunction
 
-Function ApplyRelationshipReward(Actor akNPC)
+Function ApplyRelationshipReward(Actor akNPC, float afScale = 1.0)
+    if afScale <= 0.0
+        return
+    endif
     if SeduceChangeAffinityGlobal.GetValue() == 1.0 && COM_Affinity
-        akNPC.SetValue(COM_Affinity, akNPC.GetValue(COM_Affinity) + SeduceAffinityIncreaseGlobal.GetValue())
-        Debug.Trace("OSFSeduce: +" + SeduceAffinityIncreaseGlobal.GetValue() + " affinity on " + akNPC)
+        float gain = SeduceAffinityIncreaseGlobal.GetValue() * afScale
+        akNPC.SetValue(COM_Affinity, akNPC.GetValue(COM_Affinity) + gain)
+        Debug.Trace("OSFSeduce: +" + gain + " affinity on " + akNPC)
     endif
     if SeduceChangeAngerLevelGlobal.GetValue() == 1.0 && COM_AngerLevel
-        akNPC.SetValue(COM_AngerLevel, akNPC.GetValue(COM_AngerLevel) - SeduceAngerLevelDecreaseGlobal.GetValue())
-        Debug.Trace("OSFSeduce: -" + SeduceAngerLevelDecreaseGlobal.GetValue() + " anger on " + akNPC)
+        float relief = SeduceAngerLevelDecreaseGlobal.GetValue() * afScale
+        akNPC.SetValue(COM_AngerLevel, akNPC.GetValue(COM_AngerLevel) - relief)
+        Debug.Trace("OSFSeduce: -" + relief + " anger on " + akNPC)
     endif
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Partner preference loop (PARTNER_PREFERENCES.md)
+; ---------------------------------------------------------------------------
+
+; A new Seduce encounter. It is tracked when the player and one partner are in it; it runs the loop
+; when the owner channel accepts our actions, which Intimacy allows only for interactive encounters.
+Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
+    CurrentEncounter = 0
+    CurrentInteractive = false
+    Actor player = Game.GetPlayer()
+    Actor[] cast = OSFIntimacy.GetEncounterCast(akEvent.Encounter)
+    Actor partner = None
+    bool hasPlayer = false
+    int i = 0
+    while i < cast.Length
+        if cast[i] == player
+            hasPlayer = true
+        elseif cast[i] && !partner
+            partner = cast[i]
+        endif
+        i += 1
+    endwhile
+    if !hasPlayer || !partner
+        return
+    endif
+    CurrentEncounter = akEvent.Encounter
+    CurrentPartner = partner
+    CurrentSpeed = akEvent.Speed
+    CurrentAutomatic = akEvent.Automatic
+    CurrentPose = akEvent.EntryPose
+    LastEvalTime = Utility.GetCurrentRealTime()
+    LastMatchedAll = false
+    MatchedSeconds = 0.0
+    CountedSeconds = 0.0
+    LastHintTime = -100.0
+    LastPartnerBucket = 0
+    AskUsed = false
+    HoldingBack = false
+    string owner = OSFSeduce.Owner()
+    CurrentInteractive = OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", true)
+    if !CurrentInteractive
+        return
+    endif
+    OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "hold", "Hold back", true)
+    Evaluate(false)
+EndFunction
+
+Function OnTrackedEvent(OSFIntimacyTypes:EncounterEvent akEvent)
+    int type = akEvent.Type
+    Accumulate()
+    if type == OSFIntimacy.EVENT_END()
+        FinishEncounter(akEvent)
+        return
+    endif
+    if type == OSFIntimacy.EVENT_ACTION()
+        OnAction(akEvent.ActionId)
+        return
+    endif
+    CurrentSpeed = akEvent.Speed
+    CurrentAutomatic = akEvent.Automatic
+    CurrentPose = akEvent.EntryPose
+    bool rising = false
+    if type == OSFIntimacy.EVENT_EXCITEMENT()
+        int bucket = (OSFIntimacy.GetExcitement(CurrentEncounter, CurrentPartner) / 25.0) as int
+        rising = bucket > LastPartnerBucket && bucket >= 2
+        LastPartnerBucket = bucket
+    endif
+    Evaluate(rising)
+EndFunction
+
+; Adds the time since the previous event to the counters, using the state that held during it.
+Function Accumulate()
+    float now = Utility.GetCurrentRealTime()
+    float elapsed = now - LastEvalTime
+    LastEvalTime = now
+    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || CurrentAutomatic
+        return
+    endif
+    CountedSeconds += elapsed
+    if LastMatchedAll
+        MatchedSeconds += elapsed
+    endif
+EndFunction
+
+; Sets the partner's modifier from the current speed and position, and gives at most one hint.
+Function Evaluate(bool abRising)
+    string owner = OSFSeduce.Owner()
+    if CurrentAutomatic || CurrentSpeed <= 0.0
+        OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, 1.0)
+        LastMatchedAll = false
+        return
+    endif
+    int slot = PartnerSlot(CurrentPartner)
+    int wantSpeed = PreferredSpeed(slot)
+    int wantPose = PreferredPose(slot)
+    int pose = PoseCode(CurrentPose)
+    int band = SpeedBand(CurrentSpeed)
+    bool speedOk = band == wantSpeed
+    bool poseOk = pose == wantPose
+    bool poseMissed = pose >= 0 && !poseOk
+    bool allMatched = speedOk && !poseMissed
+    float rate = 0.5
+    if allMatched
+        rate = 1.6
+    elseif speedOk || poseOk
+        rate = 1.0
+    endif
+    OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, rate)
+    LastMatchedAll = allMatched
+
+    float now = Utility.GetCurrentRealTime()
+    if now - LastHintTime < 8.0
+        return
+    endif
+    if !speedOk
+        string hint = "\"Faster.\""
+        if band > wantSpeed
+            hint = "\"Slower...\""
+        endif
+        if KnowsSpeed(slot)
+            hint += " (they like it " + SpeedWord(wantSpeed) + ")"
+        endif
+        Say(hint, 2, now)
+    elseif poseMissed
+        string hint = "\"I want to see you.\""
+        if wantPose == 1
+            hint = "\"Turn me around.\""
+        endif
+        if KnowsPose(slot)
+            hint += " (" + PoseWord(wantPose) + ")"
+        endif
+        Say(hint, 2, now)
+    elseif abRising && allMatched
+        string line = "\"Just like that.\""
+        if PositiveLine % 2 == 1
+            line = "\"Don't stop.\""
+        endif
+        PositiveLine += 1
+        Say(line, 1, now)
+    endif
+EndFunction
+
+Function Say(string asText, int aiTone, float afNow)
+    OSFIntimacy.SetEncounterPrompt(CurrentEncounter, OSFSeduce.Owner(), asText, 6.0, aiTone)
+    LastHintTime = afNow
+EndFunction
+
+Function OnAction(string asId)
+    string owner = OSFSeduce.Owner()
+    if asId == "ask" && !AskUsed
+        AskUsed = true
+        OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", false)
+        int slot = PartnerSlot(CurrentPartner)
+        string answer = "You already know what they like."
+        if !KnowsSpeed(slot)
+            answer = "\"I like it " + SpeedWord(PreferredSpeed(slot)) + ".\""
+            Learn(slot, true, false)
+        elseif !KnowsPose(slot)
+            answer = "\"" + PoseAnswer(PreferredPose(slot)) + "\""
+            Learn(slot, false, true)
+        endif
+        Say(answer, 0, Utility.GetCurrentRealTime())
+    elseif asId == "hold"
+        HoldingBack = !HoldingBack
+        float rate = 1.0
+        string label = "Hold back"
+        if HoldingBack
+            rate = 0.3
+            label = "Let go"
+        endif
+        OSFIntimacy.SetExcitementModifier(CurrentEncounter, Game.GetPlayer(), owner, rate)
+        OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "hold", label, true)
+    endif
+EndFunction
+
+; Scores the encounter once and pays the reward. Interrupted encounters pay nothing; encounters spent
+; in Auto pay the original flat amount per partner climax.
+Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
+    int handle = CurrentEncounter
+    Actor partner = CurrentPartner
+    CurrentEncounter = 0
+    if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED()
+        return
+    endif
+    float[] partnerTimes = OSFIntimacy.GetClimaxTimes(handle, partner)
+    float[] playerTimes = OSFIntimacy.GetClimaxTimes(handle, Game.GetPlayer())
+    if CountedSeconds < 5.0
+        ApplyRelationshipReward(partner, partnerTimes.Length as float)
+        return
+    endif
+    float fraction = MatchedSeconds / CountedSeconds
+    float score = 0.4 + 0.5 * fraction
+    if partnerTimes.Length > 0
+        score += 0.6
+    endif
+    if Together(partnerTimes, playerTimes)
+        score += 0.5
+    endif
+    ApplyRelationshipReward(partner, score)
+    int slot = PartnerSlot(partner)
+    if slot >= 0
+        PartnerMet[slot] = PartnerMet[slot] + 1
+    endif
+    string result = "Unsatisfied"
+    if score >= 1.6
+        result = "Deeply satisfied"
+    elseif score >= 1.0
+        result = "Satisfied"
+    elseif score >= 0.6
+        result = "Distracted"
+    endif
+    Debug.Notification("Your partner: " + result)
+    if fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
+        Learn(slot, true, true)
+        Debug.Notification("You've learned what they like.")
+    endif
+    Debug.Trace("OSFSeduce: encounter " + handle + " score " + score + " matched " + fraction)
+EndFunction
+
+bool Function Together(float[] akA, float[] akB)
+    int i = 0
+    while i < akA.Length
+        int k = 0
+        while k < akB.Length
+            if Math.abs(akA[i] - akB[k]) <= 10.0
+                return true
+            endif
+            k += 1
+        endwhile
+        i += 1
+    endwhile
+    return false
+EndFunction
+
+; --- partner records ----------------------------------------------------------
+
+; The partner's slot, creating it on first meeting. -1 when all 128 slots are taken: preferences
+; then come straight from the form ID and nothing learned is kept.
+int Function PartnerSlot(Actor akPartner)
+    if !Partners
+        Partners = new Actor[128]
+        PartnerSpeed = new int[128]
+        PartnerPose = new int[128]
+        PartnerKnowsSpeed = new bool[128]
+        PartnerKnowsPose = new bool[128]
+        PartnerMet = new int[128]
+        PartnerCount = 0
+    endif
+    int slot = Partners.Find(akPartner)
+    if slot >= 0 || PartnerCount >= 128
+        return slot
+    endif
+    slot = PartnerCount
+    PartnerCount += 1
+    Partners[slot] = akPartner
+    PartnerSpeed[slot] = DerivedSpeed(akPartner)
+    PartnerPose[slot] = DerivedPose(akPartner)
+    return slot
+EndFunction
+
+; Stable per actor without any setup: derived from the form ID.
+int Function FormSeed(Actor akPartner)
+    int id = akPartner.GetFormID()
+    if id < 0
+        id = -(id + 1)
+    endif
+    return id
+EndFunction
+
+int Function DerivedSpeed(Actor akPartner)
+    return (FormSeed(akPartner) / 7) % 3
+EndFunction
+
+int Function DerivedPose(Actor akPartner)
+    return (FormSeed(akPartner) / 5) % 2
+EndFunction
+
+int Function PreferredSpeed(int aiSlot)
+    if aiSlot >= 0
+        return PartnerSpeed[aiSlot]
+    endif
+    return DerivedSpeed(CurrentPartner)
+EndFunction
+
+int Function PreferredPose(int aiSlot)
+    if aiSlot >= 0
+        return PartnerPose[aiSlot]
+    endif
+    return DerivedPose(CurrentPartner)
+EndFunction
+
+bool Function KnowsSpeed(int aiSlot)
+    return aiSlot >= 0 && PartnerKnowsSpeed[aiSlot]
+EndFunction
+
+bool Function KnowsPose(int aiSlot)
+    return aiSlot >= 0 && PartnerKnowsPose[aiSlot]
+EndFunction
+
+Function Learn(int aiSlot, bool abSpeed, bool abPose)
+    if aiSlot < 0
+        return
+    endif
+    if abSpeed
+        PartnerKnowsSpeed[aiSlot] = true
+    endif
+    if abPose
+        PartnerKnowsPose[aiSlot] = true
+    endif
+EndFunction
+
+; 0 slow below 0.85x, 2 fast from 1.25x, otherwise 1 steady.
+int Function SpeedBand(float afSpeed)
+    if afSpeed < 0.85
+        return 0
+    elseif afSpeed >= 1.25
+        return 2
+    endif
+    return 1
+EndFunction
+
+; 0 bridge, 1 down_dog, -1 any other pack's position (neither matched nor missed).
+int Function PoseCode(string asPose)
+    if asPose == "bridge"
+        return 0
+    elseif asPose == "down_dog"
+        return 1
+    endif
+    return -1
+EndFunction
+
+string Function SpeedWord(int aiSpeed)
+    if aiSpeed == 0
+        return "slow"
+    elseif aiSpeed == 2
+        return "fast"
+    endif
+    return "steady"
+EndFunction
+
+string Function PoseWord(int aiPose)
+    if aiPose == 1
+        return "they like it from behind"
+    endif
+    return "they like to see you"
+EndFunction
+
+string Function PoseAnswer(int aiPose)
+    if aiPose == 1
+        return "From behind."
+    endif
+    return "Face to face. I want to see you."
 EndFunction
 
 ; ---------------------------------------------------------------------------
