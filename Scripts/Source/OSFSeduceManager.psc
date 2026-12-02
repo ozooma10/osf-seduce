@@ -47,12 +47,16 @@ int CurrentEncounter = 0
 bool CurrentInteractive = false  ; the owner channel accepted our actions
 Actor CurrentPartner
 float CurrentSpeed = 1.0
-bool CurrentAutomatic = true
 string CurrentPose = ""
 float LastEvalTime = 0.0
 bool LastMatchedAll = false
-float MatchedSeconds = 0.0       ; active, non-Auto seconds with every preference matched
-float CountedSeconds = 0.0       ; active, non-Auto seconds
+float MatchedSeconds = 0.0       ; unpaused seconds with every preference matched
+float CountedSeconds = 0.0       ; unpaused seconds before the finish began
+float LastPartnerBar = 0.0       ; excitement, 0-100, as of the latest event
+float LastPlayerBar = 0.0
+bool FinishCaptured = false      ; the finish has begun and the bars below are final
+float FinishPartner = 0.0        ; the partner's bar when the finish began: what the result is judged on
+float FinishPlayer = 0.0
 float LastHintTime = -100.0
 int LastPartnerBucket = 0        ; partner excitement / 25, for rising crossings
 int PositiveLine = 0
@@ -155,8 +159,9 @@ EndFunction
 ; Policy layer (instance methods -- can read Properties / GlobalVariables)
 ; ---------------------------------------------------------------------------
 
-; Interactive player encounters run the preference loop and are rewarded once at END. Every other
-; Seduce encounter keeps the original rule: a flat reward per partner climax.
+; Interactive player encounters run the preference loop and are rewarded once, at END, on how far along the
+; partner was when the finish began. Every other Seduce encounter, and every encounter with the loop
+; switched off, keeps the original rule: a flat reward per partner climax.
 Function OnEncounterEvent(OSFIntimacyTypes:EncounterEvent akEvent)
     int type = akEvent.Type
     if type == OSFIntimacy.EVENT_BEGIN()
@@ -290,12 +295,16 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
     CurrentEncounter = akEvent.Encounter
     CurrentPartner = partner
     CurrentSpeed = akEvent.Speed
-    CurrentAutomatic = akEvent.Automatic
     CurrentPose = akEvent.EntryPose
     LastEvalTime = Utility.GetCurrentRealTime()
     LastMatchedAll = false
     MatchedSeconds = 0.0
     CountedSeconds = 0.0
+    LastPartnerBar = 0.0
+    LastPlayerBar = 0.0
+    FinishCaptured = false
+    FinishPartner = 0.0
+    FinishPlayer = 0.0
     LastHintTime = -100.0
     LastPartnerBucket = 0
     AskUsed = false
@@ -320,16 +329,47 @@ Function OnTrackedEvent(OSFIntimacyTypes:EncounterEvent akEvent)
         OnAction(akEvent.ActionId)
         return
     endif
+    if type == OSFIntimacy.EVENT_CLIMAX()
+        ; A climax resets that bar, so it is too late to read. Content that never entered a known finishing
+        ; node is judged on the bars as of the event before this one.
+        CaptureFinish(LastPartnerBar, LastPlayerBar)
+        return
+    endif
+    LastPartnerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, CurrentPartner), 0.0)
+    LastPlayerBar = Math.Max(OSFIntimacy.GetExcitement(CurrentEncounter, Game.GetPlayer()), 0.0)
+    if !FinishCaptured && IsFinishingNode(akEvent.Node)
+        CaptureFinish(LastPartnerBar, LastPlayerBar)
+    endif
+    if FinishCaptured
+        return  ; the finish is under way: nothing more to judge, and no hints over it
+    endif
     CurrentSpeed = akEvent.Speed
-    CurrentAutomatic = akEvent.Automatic
     CurrentPose = akEvent.EntryPose
     bool rising = false
     if type == OSFIntimacy.EVENT_EXCITEMENT()
-        int bucket = (OSFIntimacy.GetExcitement(CurrentEncounter, CurrentPartner) / 25.0) as int
+        int bucket = (LastPartnerBar / 25.0) as int
         rising = bucket > LastPartnerBucket && bucket >= 2
         LastPartnerBucket = bucket
     endif
     Evaluate(rising)
+EndFunction
+
+; Seduce's own finishing clips. Papyrus has no substring test, so they are listed.
+bool Function IsFinishingNode(string asNode)
+    return asNode == "osf_seduce_bridge/climax" || asNode == "osf_seduce_downdog/climax" || asNode == "osf_seduce_eagle/climax"
+EndFunction
+
+; Fixes the bars the result is judged on, once, and stops shaping the partner's bar.
+Function CaptureFinish(float afPartner, float afPlayer)
+    if FinishCaptured
+        return
+    endif
+    FinishCaptured = true
+    FinishPartner = afPartner
+    FinishPlayer = afPlayer
+    LastMatchedAll = false
+    OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, OSFSeduce.Owner(), 1.0)
+    Debug.Trace("OSFSeduce: finish began with partner " + afPartner + ", player " + afPlayer)
 EndFunction
 
 ; Adds the time since the previous event to the counters, using the state that held during it.
@@ -337,7 +377,7 @@ Function Accumulate()
     float now = Utility.GetCurrentRealTime()
     float elapsed = now - LastEvalTime
     LastEvalTime = now
-    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || CurrentAutomatic || !PreferencesEnabled
+    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || FinishCaptured || !PreferencesEnabled
         return
     endif
     CountedSeconds += elapsed
@@ -346,10 +386,12 @@ Function Accumulate()
     endif
 EndFunction
 
-; Sets the partner's modifier from the current speed and position, and gives at most one hint.
+; Sets the partner's modifier from the current speed and position, and gives at most one hint. Runs in
+; Manual and Auto alike: in Auto the scene finishes when either bar fills, so the partner's rate decides
+; who gets there first.
 Function Evaluate(bool abRising)
     string owner = OSFSeduce.Owner()
-    if CurrentAutomatic || CurrentSpeed <= 0.0 || !PreferencesEnabled
+    if CurrentSpeed <= 0.0 || !PreferencesEnabled
         OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, 1.0)
         LastMatchedAll = false
         return
@@ -363,11 +405,13 @@ Function Evaluate(bool abRising)
     bool poseOk = pose == wantPose
     bool poseMissed = pose >= 0 && !poseOk
     bool allMatched = speedOk && !poseMissed
-    float rate = 0.5
+    ; The player's own bar fills at 1.0. Matched, the partner gains on the player; with one preference missed
+    ; they fall behind; with both missed their bar barely moves, so waiting alone does not get them there.
+    float rate = 0.25
     if allMatched
-        rate = 1.6
+        rate = 1.3
     elseif speedOk || poseOk
-        rate = 1.0
+        rate = 0.7
     endif
     OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, rate)
     LastMatchedAll = allMatched
@@ -437,27 +481,23 @@ Function OnAction(string asId)
     endif
 EndFunction
 
-; Scores the encounter once and pays the reward. Interrupted encounters pay nothing; encounters spent
-; in Auto pay the original flat amount per partner climax.
+; Judges the encounter once, on the partner's bar at the moment the finish began, and pays the reward.
+; An encounter that was stopped or interrupted before its finish pays nothing.
+;   score = 0.3 + 1.2 x partner bar / 100, plus 0.5 when both bars were at 85 or more ("together")
+; With the default amount of 25 that is 7.5 affinity for finishing with the partner's bar empty, about 33
+; with it at 85, and 50 for finishing together.
 Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     int handle = CurrentEncounter
     Actor partner = CurrentPartner
     CurrentEncounter = 0
-    if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED()
+    if akEvent.Outcome == OSFIntimacy.OUTCOME_INTERRUPTED() || !FinishCaptured
+        Debug.Trace("OSFSeduce: encounter " + handle + " ended before its finish; no reward")
         return
     endif
-    float[] partnerTimes = OSFIntimacy.GetClimaxTimes(handle, partner)
-    float[] playerTimes = OSFIntimacy.GetClimaxTimes(handle, Game.GetPlayer())
-    if CountedSeconds < 5.0
-        ApplyRelationshipReward(partner, partnerTimes.Length as float)
-        return
-    endif
-    float fraction = MatchedSeconds / CountedSeconds
-    float score = 0.4 + 0.5 * fraction
-    if partnerTimes.Length > 0
-        score += 0.6
-    endif
-    if Together(partnerTimes, playerTimes)
+    bool satisfied = FinishPartner >= 85.0
+    bool together = satisfied && FinishPlayer >= 85.0
+    float score = 0.3 + 1.2 * Math.Min(FinishPartner, 100.0) / 100.0
+    if together
         score += 0.5
     endif
     ApplyRelationshipReward(partner, score)
@@ -465,38 +505,27 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     if slot >= 0
         PartnerMet[slot] = PartnerMet[slot] + 1
     endif
-    string result = "Unsatisfied"
-    if score >= 1.6
-        result = "Deeply satisfied"
-    elseif score >= 1.0
-        result = "Satisfied"
-    elseif score >= 0.6
-        result = "Distracted"
+    if together
+        Debug.Notification("Your partner is deeply satisfied. You finished together.")
+    elseif satisfied
+        Debug.Notification("Your partner is satisfied.")
+    elseif FinishPartner >= 50.0
+        Debug.Notification("Your partner is content, but wasn't there yet.")
+    else
+        Debug.Notification("Your partner was left wanting. You finished too soon.")
+        if slot >= 0
+            PartnerDeclineUntil[slot] = Utility.GetCurrentGameTime() + 1.0  ; they decline for a game day
+        endif
     endif
-    Debug.Notification("Your partner: " + result)
-    if score < 0.6 && slot >= 0
-        PartnerDeclineUntil[slot] = Utility.GetCurrentGameTime() + 1.0  ; an unsatisfied partner declines for a day
+    float fraction = 0.0
+    if CountedSeconds > 0.0
+        fraction = MatchedSeconds / CountedSeconds
     endif
-    if fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
+    if CountedSeconds >= 20.0 && fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
         Learn(slot, true, true)
         Debug.Notification("You've learned what they like.")
     endif
-    Debug.Trace("OSFSeduce: encounter " + handle + " score " + score + " matched " + fraction)
-EndFunction
-
-bool Function Together(float[] akA, float[] akB)
-    int i = 0
-    while i < akA.Length
-        int k = 0
-        while k < akB.Length
-            if Math.abs(akA[i] - akB[k]) <= 10.0
-                return true
-            endif
-            k += 1
-        endwhile
-        i += 1
-    endwhile
-    return false
+    Debug.Trace("OSFSeduce: encounter " + handle + " score " + score + ", partner " + FinishPartner + ", player " + FinishPlayer + ", matched " + fraction)
 EndFunction
 
 ; --- partner records ----------------------------------------------------------

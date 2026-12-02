@@ -16,17 +16,21 @@ Intimacy supplies the mechanisms; every rule below is Seduce's.
 
 1. **Before.** The player starts a Bridge or Down Dog encounter from dialogue, as today.
 2. **During.** The partner has a preferred speed and a preferred position. While the player
-   matches them the partner's excitement climbs faster; while the player misses both it crawls.
-   The partner says so, as one-line prompts: "Slower…", "Turn me around", "Just like that". The
-   player responds with the controls they already have: speed, switching position, Finish.
-3. **During, optional.** Two actions: *Ask what they like* reveals one preference, once per
-   encounter. *Hold back* slows the player's own excitement so they can finish together.
-4. **After.** Affinity scales with the result instead of a flat amount per climax. Doing well
-   reveals what the player had been guessing, and that knowledge is kept for that partner.
+   matches them the partner's excitement bar gains on the player's own; with one missed it falls
+   behind; with both missed it barely moves. The partner says so, as one-line prompts:
+   "Slower…", "Turn me around", "Just like that". The player responds with the controls they
+   already have: speed, switching position, Finish.
+3. **The finish is the test.** The result depends on how full the partner's bar is at the moment
+   the finish begins. In Manual the player chooses that moment. In Auto the scene finishes as
+   soon as either bar is full, so a player who is ahead of their partner finishes alone.
+4. **During, optional.** Two actions: *Ask what they like* reveals one preference, once per
+   encounter. *Hold back* slows the player's own bar so the partner can catch up.
+5. **After.** Affinity scales with the result instead of a flat amount per climax. Matching the
+   partner for most of the encounter reveals what the player had been guessing, and that
+   knowledge is kept for that partner.
 
-Auto mode is the opt-out. While the encounter is in Auto, Seduce removes its modifiers and stays
-quiet, and the reward falls back to the old flat amount. Players who don't want a minigame lose
-nothing they had before.
+The loop runs in Manual and Auto alike. The opt-out is the *Partner preferences* switch on the
+Settings page (§5), which brings back the old flat amount.
 
 ## 2. Preferences
 
@@ -51,10 +55,14 @@ deliberately easy for the first slice; finer preferences wait for content that c
 
 | Matched | Partner fill |
 |---|---|
-| speed and position | ×1.6 |
-| one of them | ×1.0 |
-| neither | ×0.5 |
-| paused, Auto, or not yet evaluated | no modifier |
+| speed and position | ×1.3 |
+| one of them | ×0.7 |
+| neither | ×0.25 |
+| paused, loop switched off, or the finish has begun | no modifier |
+
+The player's own bar fills at ×1.0, so these rates say whether the partner is gaining or falling
+behind. At ×0.25 a bar needs about six minutes at medium intensity, so waiting alone does not
+get a partner there.
 
 **Prompts.** Evaluated on Intimacy events (begin, stage, change, control, and excitement
 crossings), never on a timer. A missed preference produces a hint, at most one every 8 seconds,
@@ -76,19 +84,35 @@ Crossing 50 and 75 while both match produces a positive line.
 | `ask` | Ask what they like | Reveals the next unknown preference as a prompt and records it as known. Disabled after use for the rest of the encounter. |
 | `hold` | Hold back / Let go | Toggles a modifier of ×0.3 on the player's own meter. |
 
-**Reward**, once, at the end of an interactive encounter that was not interrupted:
+**Reward**, once, at the end of an interactive encounter that reached its finish:
 
 ```
-score = 0.4 + 0.6 × (partner climaxed)
-      + 0.5 × (player and partner climaxed within 10 s of each other)
-      + 0.5 × (fraction of active, non-Auto time with both preferences matched)
-affinity += SeduceAffinityIncreaseGlobal × score       (0.4× to 2.0× the old per-climax amount)
+P = the partner's bar when the finish began, 0 to 100
+score = 0.3 + 1.2 × P / 100
+      + 0.5 when both bars were at 85 or more ("together")
+affinity += SeduceAffinityIncreaseGlobal × score       (0.3× to 2.0× the old per-climax amount)
 anger    -= SeduceAngerLevelDecreaseGlobal × score
 ```
 
-The existing enable switches and amounts on the companion terminal still apply. A matched
-fraction of 0.6 or more reveals every preference for that partner. A notification summarizes
-the result in one line: *Deeply satisfied*, *Satisfied*, *Distracted* or *Unsatisfied*.
+| Partner's bar at the finish | Result | Affinity at 25 |
+|---|---|---|
+| under 50 | Left wanting; they decline the Seduce choice for a game day | 7.5 to 22 |
+| 50 to 84 | Content, but wasn't there yet | 22.5 to 33 |
+| 85 or more | Satisfied | 33 to 37.5 |
+| 85 or more, and the player's bar too | Deeply satisfied, finished together | 45.5 to 50 |
+
+85 is the level at which OSF Intimacy's strip marks a bar as close. The finish begins when the
+scene enters one of Seduce's finishing clips (`…/climax`); the bars are read at that event,
+before the climax cues reset them. Content from another pack is judged on the bars as of the last
+event before its first climax, which can be up to 25 points stale.
+
+An encounter that is stopped or interrupted before its finish pays nothing. The existing enable
+switches and amounts on the companion terminal still apply. Matching both preferences for 60% of
+at least 20 seconds reveals every preference for that partner.
+
+The earlier version of this rule scored whether the partner climaxed and whether both climaxed
+within ten seconds. Seduce's finishing clips fire both climax cues a fraction of a second apart,
+so both were true every time a scene finished, and the bars decided nothing.
 
 Encounters that are not interactive (Random, Eagle, console helpers, no OSF UI) keep the old
 behaviour: the flat reward per partner climax.
@@ -102,8 +126,8 @@ Everything above, in `OSFSeduceManager.psc`, with no new ESM records:
 - The manager registers for begin, stage, change, climax, end, excitement, control and action
   events on Seduce's own encounters.
 - Time with both preferences matched is accumulated between events with
-  `Utility.GetCurrentRealTime`, only while unpaused and not in Auto. It is an approximation that
-  includes game-pause time between events.
+  `Utility.GetCurrentRealTime`, only while unpaused and before the finish. It is an approximation
+  that includes game-pause time between events, and it is used only for learning preferences.
 - Papyrus has no actor-name function, so prompts are lines of speech without a speaker name.
   The UI shows who is in the scene.
 
@@ -143,7 +167,7 @@ position choices. The pheromone stays as the shortcut that works on anyone.
   qualify unless the threshold is set to 0.
 
 Two more checks run in Papyrus when the choice is taken: neither is already in an encounter, and
-the partner is not within the day-long cooldown that follows an *Unsatisfied* result, in which
+the partner is not within the day-long cooldown that follows a *Left wanting* result, in which
 case a notification says they are not in the mood.
 
 **Settings** (same page): *Willing partners can be asked* (on) adds or removes the perk, and
@@ -186,7 +210,12 @@ generated imitations of the companions' voice actors.
 
 ## 7. Not verified
 
-Compiles only. Untested in game: the invite checks listed in §5, whether the Settings page loads
-and its switches and action reach the manager, whether prompts and actions appear (that depends on the OSF
-Intimacy UI work, which publishes them), how often the partner talks in practice, whether the
-×0.5/×1.6 split feels fair, and whether event-driven time accounting is close enough.
+Compiles only. Untested in game:
+
+- the invite checks listed in §5;
+- whether the Settings page loads and its switches and action reach the manager;
+- whether prompts and actions appear on OSF Intimacy's strip;
+- how often the partner talks in practice;
+- whether the 1.3 / 0.7 / 0.25 rates make finishing together achievable but not automatic;
+- how Auto's own walk to the finishing clip moves the bars before they are read;
+- whether event-driven time accounting is close enough for learning preferences.

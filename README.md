@@ -36,12 +36,14 @@ global-node jumps; use Intimacy navigation for the migrated sequence.
 
 Bridge and Down Dog started from dialogue are interactive encounters, and they run the partner
 preference loop described in [PARTNER_PREFERENCES.md](PARTNER_PREFERENCES.md). Each partner
-prefers a speed and a position. Matching them speeds up the partner's excitement, and the partner
-says when the player misses. *Ask what they like* and *Hold back* are offered as actions. The
-affinity reward is paid once at the end and scales with how well the player did. Switching the
-encounter to Auto turns the loop off and keeps the original flat reward per partner climax, as do
-Random, Eagle and the console helpers. Prompts and actions appear only with an OSF Intimacy UI
-that shows the owner channel.
+prefers a speed and a position. Matching them makes the partner's excitement bar gain on the
+player's own, and the partner says when the player misses. The result is judged on how full the
+partner's bar is when the finish begins: in Manual the player picks that moment, and in Auto the
+scene finishes when either bar fills. *Ask what they like* and *Hold back* are offered as
+actions. The affinity reward is paid once at the end and scales with the result; an encounter
+stopped before its finish pays nothing. Random, Eagle and the console helpers keep the original
+flat reward per partner climax. Prompts and actions appear only with an OSF Intimacy UI that
+shows the owner channel.
 
 A companion who likes the player enough shows a **Seduce** choice beside Talk, which starts the
 same greeting as the Seduction Pheromone. The pheromone still works on anyone.
