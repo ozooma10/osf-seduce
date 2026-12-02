@@ -43,6 +43,10 @@ encounter to Auto turns the loop off and keeps the original flat reward per part
 Random, Eagle and the console helpers. Prompts and actions appear only with an OSF Intimacy UI
 that shows the owner channel.
 
+With OSF Settings installed, **OSF Seduce** in the Settings menu turns the loop off and forgets
+what the player has learned about partners. The build imports OSF Settings' Papyrus sources from
+the sibling `OSF Settings` checkout.
+
 ## In-Game Smoke Test
 
 Enable this mod and OSF Animation in MO2, launch through SFSE, then use the console:

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ozooma10/osf-settings/refs/heads/main/sdk/osf-settings.schema.json",
+  "schemaVersion": 1,
+  "title": "OSF Seduce",
+  "description": "Partners in interactive Seduce encounters have preferred speeds and positions.",
+  "groups": {
+    "Partner preferences": [
+      {
+        "key": "preferences",
+        "type": "bool",
+        "label": "Partner preferences",
+        "hint": "Partners react to speed and position, and the affinity reward follows how well you read them. Off: the original flat reward for each partner climax.",
+        "default": true
+      },
+      {
+        "type": "action",
+        "id": "forget",
+        "label": "Forget learned preferences",
+        "hint": "Forget what you have learned about every partner. Their preferences stay the same.",
+        "confirmation": "Forget what you have learned about every partner?"
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@ $Imports = @(
     (Join-Path $Root "Scripts\Source"),
     "C:\Modding\Starfield\OSF Animation\dist\Scripts\Source",
     "C:\Modding\Starfield\OSF Intimacy\Scripts\Source",
+    "C:\Modding\Starfield\OSF Settings\data\Scripts\Source",
     "C:\Modding\Starfield\PapyrusSource"
 ) -join ";"
 $ScriptOutput = Join-Path $Root "Scripts"
@@ -81,6 +82,7 @@ if (!$NoDeploy) {
         "meta.ini",
         "OSF",
         "Scripts",
+        "SFSE",
         "Sound"
     ) | ForEach-Object {
         Copy-ModItem $_

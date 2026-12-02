@@ -1,7 +1,7 @@
 # Partner preferences
 
-Status: **design, 2026-12-02. Slice 1 (§4) is implemented in Papyrus; nothing has run in game.**
-Slices 2 and 3 need ESM records and are not started.
+Status: **design, 2026-12-02. Slice 1 (§4) and the Settings half of slice 2 (§5) are implemented;
+nothing has run in game.** Willingness and slice 3 need ESM records and are not started.
 
 The port played a scene and paid a flat affinity reward per partner climax. This redesign makes
 the scene something the player does: each partner has preferences, the player reads them from
@@ -107,21 +107,50 @@ Everything above, in `OSFSeduceManager.psc`, with no new ESM records:
 - Papyrus has no actor-name function, so prompts are lines of speech without a speaker name.
   The UI shows who is in the scene.
 
-## 5. Later slices (need ESM records)
+## 5. Slice 2
 
-The ESM is serialized with Spriggit (`Tools/Spriggit`), so these are reviewable changes.
+### Settings page (implemented)
 
-- **Slice 2, willingness.** Dialogue conditions on affinity, combat state and nearby witnesses,
-  and the pheromone as an optional shortcut instead of the only way in. A partner who just had an
-  *Unsatisfied* encounter declines for a while.
-- **Slice 2, terminal.** A switch to turn the preference loop off globally, and a reset for one
-  partner's learned preferences.
-- **Slice 3, afterglow.** A short buff after a *Satisfied* or better result, and one comment line
-  from the companion. Spoken lines need voice assets; this uses existing vanilla lines or text
-  only, never generated imitations of the companions' voice actors.
+The terminal switch became an OSF Settings page instead, so it needs no ESM records:
+`SFSE/Plugins/OSF/Settings/schemas/osf.seduce.json`, mod ID `osf.seduce`.
 
-## 6. Not verified
+| Control | Effect |
+|---|---|
+| **Partner preferences** (on) | Off: no modifiers, prompts or actions, and the original flat reward per partner climax. Turning it off mid-encounter stops the loop at once; the actions stay visible until the encounter ends. |
+| **Forget learned preferences** | Clears what the player has learned about every partner. Their preferences stay the same. |
 
-Compiles only. Untested in game: whether prompts and actions appear (that depends on the OSF
+The manager registers for changes and the action on init and after every load. Without OSF
+Settings the loop stays on. Seduce's build now imports `OSF Settings\data\Scripts\Source` and
+deploys the `SFSE` folder.
+
+### Willingness (not started)
+
+The ESM round-trips through Spriggit 0.40.1 (`Tools/Spriggit`, with `--DataFolder` pointing at
+the game's `Data`). Every record and subrecord survives unchanged except the header's record
+count and next-ID counter, and the order of script properties, which are looked up by name.
+
+The pheromone gate is the greeting scene `SeduceMainQuest_Scene01_Greet` (000823). Its
+conditions require the player to have `SeduceChem_Effect_SeductionPheromones` and the speaker to
+be an adult of a playable race, and no dialogue topic starts it. It most likely starts when the
+player activates an actor who meets those conditions (its flags 0x2000 and 0x4000 have no
+names in Mutagen). Adding "or the speaker's affinity is high enough" to those conditions would
+therefore replace every conversation with a high-affinity companion, quests included.
+
+The non-pheromone way in has to be a separate player dialogue option offered only to a willing
+partner: affinity at or above a threshold, not in combat, and not within a cooldown after an
+*Unsatisfied* encounter. Its response reuses an existing voiced line, and it starts the existing
+top/bottom choice. This ESM has no player-initiated topic to copy, so the record shape needs a
+working example and an in-game check before it ships.
+
+## 6. Slice 3 (not started)
+
+**Afterglow.** A short buff after a *Satisfied* or better result, and one comment line from the
+companion. Spoken lines need voice assets; this uses existing vanilla lines or text only, never
+generated imitations of the companions' voice actors.
+
+## 7. Not verified
+
+Compiles only. Untested in game: whether the Settings page loads and its switch and action
+reach the manager, whether prompts and actions appear (that depends on the OSF
 Intimacy UI work, which publishes them), how often the partner talks in practice, whether the
 ×0.5/×1.6 split feels fair, and whether event-driven time accounting is close enough.

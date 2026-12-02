@@ -30,6 +30,7 @@ bool[] PartnerKnowsSpeed  ; the player has learned this partner's speed
 bool[] PartnerKnowsPose
 int[] PartnerMet          ; finished interactive encounters
 int PartnerCount = 0
+bool PreferencesEnabled = true  ; OSF Settings "preferences"; off = the original flat reward
 
 ; --- the one tracked encounter (the player's current Seduce encounter) --------
 int CurrentEncounter = 0
@@ -79,6 +80,53 @@ Function RegisterCallbacks()
     if !iEncounterToken
         Debug.Trace("OSFSeduce: could not register for OSF Intimacy events; is OSF Intimacy installed?")
     endif
+    InitializeSettings()
+EndFunction
+
+; ---------------------------------------------------------------------------
+; OSF Settings page (SFSE/Plugins/OSF/Settings/schemas/osf.seduce.json). Registrations are cleared on
+; load, so this runs from RegisterCallbacks on init and after every load. Without OSF Settings the
+; defaults stay: preferences on.
+; ---------------------------------------------------------------------------
+
+string Function SettingsId()
+    return "osf.seduce"
+EndFunction
+
+Function InitializeSettings()
+    if !OSFSettings.IsReady()
+        return
+    endif
+    if OSFSettings.RegisterForChanges(self, SettingsId())
+        ReadSettings()
+    endif
+    OSFSettings.RegisterAction(self, SettingsId(), "forget")
+EndFunction
+
+Function ReadSettings()
+    PreferencesEnabled = OSFSettings.GetBool(SettingsId(), "preferences", true)
+EndFunction
+
+Function OnOSFSettingChanged(String modId, String key)
+    ReadSettings()
+EndFunction
+
+Function OnOSFAction(String modId, String actionId, String invocation)
+    if actionId != "forget"
+        OSFSettings.CompleteAction(invocation, false, "Unknown action.")
+        return
+    endif
+    int forgotten = 0
+    int i = 0
+    while Partners && i < PartnerCount
+        if PartnerKnowsSpeed[i] || PartnerKnowsPose[i]
+            forgotten += 1
+        endif
+        PartnerKnowsSpeed[i] = false
+        PartnerKnowsPose[i] = false
+        i += 1
+    endwhile
+    OSFSettings.CompleteAction(invocation, true, "Forgot what you had learned about " + forgotten + " partners.")
 EndFunction
 
 ; ---------------------------------------------------------------------------
@@ -180,7 +228,7 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
     AskUsed = false
     HoldingBack = false
     string owner = OSFSeduce.Owner()
-    CurrentInteractive = OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", true)
+    CurrentInteractive = PreferencesEnabled && OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", true)
     if !CurrentInteractive
         return
     endif
@@ -216,7 +264,7 @@ Function Accumulate()
     float now = Utility.GetCurrentRealTime()
     float elapsed = now - LastEvalTime
     LastEvalTime = now
-    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || CurrentAutomatic
+    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || CurrentAutomatic || !PreferencesEnabled
         return
     endif
     CountedSeconds += elapsed
@@ -228,7 +276,7 @@ EndFunction
 ; Sets the partner's modifier from the current speed and position, and gives at most one hint.
 Function Evaluate(bool abRising)
     string owner = OSFSeduce.Owner()
-    if CurrentAutomatic || CurrentSpeed <= 0.0
+    if CurrentAutomatic || CurrentSpeed <= 0.0 || !PreferencesEnabled
         OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, 1.0)
         LastMatchedAll = false
         return
