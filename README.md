@@ -43,8 +43,11 @@ encounter to Auto turns the loop off and keeps the original flat reward per part
 Random, Eagle and the console helpers. Prompts and actions appear only with an OSF Intimacy UI
 that shows the owner channel.
 
-With OSF Settings installed, **OSF Seduce** in the Settings menu turns the loop off and forgets
-what the player has learned about partners. The build imports OSF Settings' Papyrus sources from
+A companion who likes the player enough shows a **Seduce** choice beside Talk, which starts the
+same greeting as the Seduction Pheromone. The pheromone still works on anyone.
+
+With OSF Settings installed, **OSF Seduce** in the Settings menu turns the Seduce choice and the
+loop off, sets the affinity needed, and forgets what the player has learned about partners. The build imports OSF Settings' Papyrus sources from
 the sibling `OSF Settings` checkout.
 
 ## In-Game Smoke Test

@@ -4,6 +4,24 @@
   "title": "OSF Seduce",
   "description": "Partners in interactive Seduce encounters have preferred speeds and positions.",
   "groups": {
+    "Asking a partner": [
+      {
+        "key": "invite",
+        "type": "bool",
+        "label": "Willing partners can be asked",
+        "hint": "Adds a Seduce choice when you look at a partner who likes you enough. Off: the Seduction Pheromone is the only way to start.",
+        "default": true
+      },
+      {
+        "key": "willingAffinity",
+        "type": "int",
+        "label": "Affinity needed",
+        "hint": "How much a companion must like you before the Seduce choice appears. Companion story steps unlock at 100, 200, 300 and so on.",
+        "default": 300,
+        "min": 0,
+        "max": 1000
+      }
+    ],
     "Partner preferences": [
       {
         "key": "preferences",

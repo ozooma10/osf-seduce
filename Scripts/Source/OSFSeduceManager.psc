@@ -20,6 +20,14 @@ GlobalVariable Property SeduceLoopScale Auto         ; scene length multiplier (
 ActorValue Property COM_Affinity Auto
 ActorValue Property COM_AngerLevel Auto
 
+; --- invite (PARTNER_PREFERENCES.md, slice 2) ----------------------------------
+; The perk adds a "Seduce" activation choice on partners whose COM_Affinity reaches SeduceWillingAffinity.
+; Its fragment calls Invite, which starts the greeting scene the pheromone otherwise gates.
+Perk Property SeduceInvitePerk Auto
+Scene Property SeduceGreetScene Auto
+GlobalVariable Property SeduceInvited Auto           ; 1 only while Invite starts the scene
+GlobalVariable Property SeduceWillingAffinity Auto   ; affinity needed before the choice is offered
+
 ; --- partner preferences (PARTNER_PREFERENCES.md) ------------------------------
 ; Saved with this quest. Arrays are created once with 128 slots, Papyrus's array limit.
 ; Speeds: 0 slow, 1 steady, 2 fast. Positions: 0 bridge, 1 down_dog.
@@ -31,6 +39,8 @@ bool[] PartnerKnowsPose
 int[] PartnerMet          ; finished interactive encounters
 int PartnerCount = 0
 bool PreferencesEnabled = true  ; OSF Settings "preferences"; off = the original flat reward
+bool InviteEnabled = true       ; OSF Settings "invite"; off = the pheromone is the only way in
+float[] PartnerDeclineUntil     ; game time (days) until which this partner turns an invite down
 
 ; --- the one tracked encounter (the player's current Seduce encounter) --------
 int CurrentEncounter = 0
@@ -64,6 +74,9 @@ EndEvent
 Event Actor.OnPlayerLoadGame(Actor akSender)
     Debug.Trace("OSFSeduce: OnPlayerLoadGame")
     CurrentEncounter = 0  ; encounters never survive a load, and no END is sent
+    if SeduceInvited
+        SeduceInvited.SetValue(0.0)  ; a save made inside Invite's window must not leave the gate open
+    endif
     RegisterCallbacks()
 EndEvent
 
@@ -94,6 +107,7 @@ string Function SettingsId()
 EndFunction
 
 Function InitializeSettings()
+    ApplyInvitePerk()
     if !OSFSettings.IsReady()
         return
     endif
@@ -105,6 +119,11 @@ EndFunction
 
 Function ReadSettings()
     PreferencesEnabled = OSFSettings.GetBool(SettingsId(), "preferences", true)
+    InviteEnabled = OSFSettings.GetBool(SettingsId(), "invite", true)
+    if SeduceWillingAffinity
+        SeduceWillingAffinity.SetValue(OSFSettings.GetInt(SettingsId(), "willingAffinity", 300) as float)
+    endif
+    ApplyInvitePerk()
 EndFunction
 
 Function OnOSFSettingChanged(String modId, String key)
@@ -124,6 +143,9 @@ Function OnOSFAction(String modId, String actionId, String invocation)
         endif
         PartnerKnowsSpeed[i] = false
         PartnerKnowsPose[i] = false
+        if PartnerDeclineUntil
+            PartnerDeclineUntil[i] = 0.0
+        endif
         i += 1
     endwhile
     OSFSettings.CompleteAction(invocation, true, "Forgot what you had learned about " + forgotten + " partners.")
@@ -186,6 +208,57 @@ Function ApplyRelationshipReward(Actor akNPC, float afScale = 1.0)
         float relief = SeduceAngerLevelDecreaseGlobal.GetValue() * afScale
         akNPC.SetValue(COM_AngerLevel, akNPC.GetValue(COM_AngerLevel) - relief)
         Debug.Trace("OSFSeduce: -" + relief + " anger on " + akNPC)
+    endif
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Invite: the player-initiated way in for willing partners
+; ---------------------------------------------------------------------------
+
+; Gives or removes the perk that offers the "Seduce" activation choice.
+Function ApplyInvitePerk()
+    Actor player = Game.GetPlayer()
+    if !SeduceInvitePerk
+        return
+    endif
+    if InviteEnabled && !player.HasPerk(SeduceInvitePerk)
+        player.AddPerk(SeduceInvitePerk)
+    elseif !InviteEnabled && player.HasPerk(SeduceInvitePerk)
+        player.RemovePerk(SeduceInvitePerk)
+    endif
+EndFunction
+
+; Called by the perk's fragment when the player picks "Seduce" on a partner. The perk's conditions already
+; require a living adult of a playable race, out of combat and scenes, with enough affinity; this adds the
+; checks conditions cannot make and starts the greeting scene with that partner.
+Function Invite(Actor akPartner)
+    Actor player = Game.GetPlayer()
+    if !InviteEnabled || !akPartner || akPartner == player || !SeduceGreetScene
+        return
+    endif
+    if !OSFSeduce.AreAdultActors(akPartner, player)
+        return
+    endif
+    if OSFIntimacy.GetEncounterForActor(player) > 0 || OSFIntimacy.GetEncounterForActor(akPartner) > 0 || SeduceGreetScene.IsPlaying()
+        return
+    endif
+    int slot = PartnerSlot(akPartner)
+    if slot >= 0 && PartnerDeclineUntil[slot] > Utility.GetCurrentGameTime()
+        Debug.Notification("They're not in the mood right now.")
+        return
+    endif
+    ReferenceAlias speaker = GetAlias(0) as ReferenceAlias  ; SeduceSpeakerAlias, the scene's partner actor
+    if speaker
+        speaker.ForceRefTo(akPartner)
+    endif
+    ; The scene's conditions accept the pheromone or this flag. It is raised only around Start so that
+    ; talking to anyone else never opens the scene.
+    SeduceInvited.SetValue(1.0)
+    SeduceGreetScene.Start()
+    Utility.Wait(1.0)
+    SeduceInvited.SetValue(0.0)
+    if !SeduceGreetScene.IsPlaying()
+        Debug.Trace("OSFSeduce: invite scene did not start for " + akPartner)
     endif
 EndFunction
 
@@ -401,6 +474,9 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
         result = "Distracted"
     endif
     Debug.Notification("Your partner: " + result)
+    if score < 0.6 && slot >= 0
+        PartnerDeclineUntil[slot] = Utility.GetCurrentGameTime() + 1.0  ; an unsatisfied partner declines for a day
+    endif
     if fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
         Learn(slot, true, true)
         Debug.Notification("You've learned what they like.")
@@ -436,6 +512,9 @@ int Function PartnerSlot(Actor akPartner)
         PartnerKnowsPose = new bool[128]
         PartnerMet = new int[128]
         PartnerCount = 0
+    endif
+    if !PartnerDeclineUntil
+        PartnerDeclineUntil = new float[128]
     endif
     int slot = Partners.Find(akPartner)
     if slot >= 0 || PartnerCount >= 128

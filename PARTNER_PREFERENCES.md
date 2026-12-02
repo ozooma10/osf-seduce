@@ -1,7 +1,7 @@
 # Partner preferences
 
-Status: **design, 2026-12-02. Slice 1 (§4) and the Settings half of slice 2 (§5) are implemented;
-nothing has run in game.** Willingness and slice 3 need ESM records and are not started.
+Status: **design, 2026-12-02. Slices 1 (§4) and 2 (§5) are implemented; nothing has run in game,
+and the invite in §5 needs an in-game check before it can be trusted.** Slice 3 is not started.
 
 The port played a scene and paid a flat affinity reward per partner climax. This redesign makes
 the scene something the player does: each partner has preferences, the player reads them from
@@ -123,24 +123,60 @@ The manager registers for changes and the action on init and after every load. W
 Settings the loop stays on. Seduce's build now imports `OSF Settings\data\Scripts\Source` and
 deploys the `SFSE` folder.
 
-### Willingness (not started)
+### Asking a willing partner (implemented, not run in game)
 
-The ESM round-trips through Spriggit 0.40.1 (`Tools/Spriggit`, with `--DataFolder` pointing at
-the game's `Data`). Every record and subrecord survives unchanged except the header's record
-count and next-ID counter, and the order of script properties, which are looked up by name.
+Starfield has no way to add a line to someone else's conversation: dialogue choices live inside
+scenes, and nothing merges choices from other mods the way Skyrim's top-level topics did. What
+it does have is the *add activate choice* perk entry, which vanilla uses for things like the
+Trackers Alliance bounty tag. Seduce uses the same mechanism.
 
-The pheromone gate is the greeting scene `SeduceMainQuest_Scene01_Greet` (000823). Its
-conditions require the player to have `SeduceChem_Effect_SeductionPheromones` and the speaker to
-be an adult of a playable race, and no dialogue topic starts it. It most likely starts when the
-player activates an actor who meets those conditions (its flags 0x2000 and 0x4000 have no
-names in Mutagen). Adding "or the speaker's affinity is high enough" to those conditions would
-therefore replace every conversation with a high-affinity companion, quests included.
+**For the player:** looking at a willing partner shows a second choice, **Seduce**, beside Talk.
+Choosing it starts the same greeting the pheromone starts, with the same top or bottom and
+position choices. The pheromone stays as the shortcut that works on anyone.
 
-The non-pheromone way in has to be a separate player dialogue option offered only to a willing
-partner: affinity at or above a threshold, not in combat, and not within a cooldown after an
-*Unsatisfied* encounter. Its response reuses an existing voiced line, and it starts the existing
-top/bottom choice. This ESM has no player-initiated topic to copy, so the record shape needs a
-working example and an in-game check before it ships.
+**Willing** means, as conditions on the perk so the choice is simply absent otherwise:
+
+- a living adult of a playable race, not in combat and not already in a scene;
+- the player is not in combat;
+- `COM_Affinity` at or above `SeduceWillingAffinity`, default 300. Vanilla companion story steps
+  unlock at 100, 200, 300 and so on up to 800. Non-companions have no affinity, so they never
+  qualify unless the threshold is set to 0.
+
+Two more checks run in Papyrus when the choice is taken: neither is already in an encounter, and
+the partner is not within the day-long cooldown that follows an *Unsatisfied* result, in which
+case a notification says they are not in the mood.
+
+**Settings** (same page): *Willing partners can be asked* (on) adds or removes the perk, and
+*Affinity needed* (300, 0 to 1000) sets the threshold.
+
+**Records**, added by [tools/esm/Add-InvitePerk.py](tools/esm/Add-InvitePerk.py) through Spriggit:
+
+| Record | Change |
+|---|---|
+| GLOB `SeduceInvited` 001170 | New, 0. Raised to 1 only while the manager starts the scene. |
+| GLOB `SeduceWillingAffinity` 001171 | New, 300. Set from the Settings page on load. |
+| PERK `SeduceInvitePerk` 001172 | New. One *add activate choice* entry labelled Seduce with the conditions above, and a fragment calling `OSFSeduceManager.Invite`. |
+| SCEN `SeduceMainQuest_Scene01_Greet` 000823 | The pheromone condition becomes pheromone **or** `SeduceInvited == 1`. |
+| QUST `SeduceMainQuest` 000819 | Four new properties on the manager script. |
+
+The script serializes the plugin to YAML, edits it and rebuilds it, and does nothing if the perk
+is already there. Spriggit 0.40.1 needs `--DataFolder` pointing at the game's `Data`. Rebuilding
+this plugin unchanged alters only the header's record count and next-ID counter and the order of
+script properties, which are looked up by name; the built perk has the same subrecords as the
+vanilla bounty perk.
+
+`Invite` forces `SeduceSpeakerAlias` to the partner, raises `SeduceInvited`, calls
+`SeduceGreetScene.Start()` and lowers the flag a second later. It also lowers it on load.
+
+**To check in game, in this order:**
+
+1. The Seduce choice appears on a companion above the threshold and not on anyone else.
+2. Choosing it starts the greeting scene with that partner, and the scene's choices lead to an
+   encounter as they do with the pheromone.
+3. Whether `Scene.Start()` needs the `SeduceInvited` condition at all. If the scene starts without
+   it, the condition and the one-second window can go.
+4. The alias left forced to the last partner has no side effects between invites.
+5. An existing save picks up the manager's new properties and the perk.
 
 ## 6. Slice 3 (not started)
 
@@ -150,7 +186,7 @@ generated imitations of the companions' voice actors.
 
 ## 7. Not verified
 
-Compiles only. Untested in game: whether the Settings page loads and its switch and action
-reach the manager, whether prompts and actions appear (that depends on the OSF
+Compiles only. Untested in game: the invite checks listed in §5, whether the Settings page loads
+and its switches and action reach the manager, whether prompts and actions appear (that depends on the OSF
 Intimacy UI work, which publishes them), how often the partner talks in practice, whether the
 ×0.5/×1.6 split feels fair, and whether event-driven time accounting is close enough.
