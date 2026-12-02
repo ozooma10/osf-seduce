@@ -52,9 +52,10 @@ When a start is refused, a notification says why, using OSF Intimacy's player-fa
 example that a body or access isn't set up in Intimacy's People page, or that someone involved
 is in combat. An encounter that OSF Intimacy interrupts also says why.
 
-With OSF Settings installed, **OSF Seduce** in the Settings menu turns the Seduce choice and the
-loop off, sets the affinity needed, and forgets what the player has learned about partners. The build imports OSF Settings' Papyrus sources from
-the sibling `OSF Settings` checkout.
+In **OSF Settings → OSF Seduce**, **Invitations** controls whether Seduce appears beside Talk
+and how much affinity it takes. Under **During encounters**, you can turn partner
+preferences on or off for your next encounter, or forget what you've learned about all partners
+in the current save.
 
 ## In-Game Smoke Test
 

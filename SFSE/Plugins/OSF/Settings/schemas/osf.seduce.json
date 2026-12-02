@@ -2,40 +2,40 @@
   "$schema": "https://raw.githubusercontent.com/ozooma10/osf-settings/refs/heads/main/sdk/osf-settings.schema.json",
   "schemaVersion": 1,
   "title": "OSF Seduce",
-  "description": "Partners in interactive Seduce encounters have preferred speeds and positions.",
+  "description": "Choose when Seduce appears beside Talk and how partners react during encounters.",
   "groups": {
-    "Asking a partner": [
+    "Invitations": [
       {
         "key": "invite",
         "type": "bool",
-        "label": "Willing partners can be asked",
-        "hint": "Adds a Seduce choice when you look at a partner who likes you enough. Off: the Seduction Pheromone is the only way to start.",
+        "label": "Show Seduce beside Talk",
+        "hint": "Adds a Seduce option when you look at someone with enough affinity. You can still use the Seduction Pheromone with this turned off.",
         "default": true
       },
       {
         "key": "willingAffinity",
         "type": "int",
-        "label": "Affinity needed",
-        "hint": "How much a companion must like you before the Seduce choice appears. Companion story steps unlock at 100, 200, 300 and so on.",
+        "label": "Affinity needed to invite",
+        "hint": "Lower values let you ask sooner. At 0, Seduce can also appear for people who aren't companions.",
         "default": 300,
         "min": 0,
         "max": 1000
       }
     ],
-    "Partner preferences": [
+    "During encounters": [
       {
         "key": "preferences",
         "type": "bool",
-        "label": "Partner preferences",
-        "hint": "Partners react to speed and position, and the affinity reward follows how well you read them. Off: the original flat reward for each partner climax.",
+        "label": "Use partner preferences",
+        "hint": "Takes effect next encounter. In interactive encounters, partners give hints about speed and position. The fuller your partner's bar at the finish, the bigger the reward. Turn this off for a fixed reward per partner climax.",
         "default": true
       },
       {
         "type": "action",
         "id": "forget",
         "label": "Forget learned preferences",
-        "hint": "Forget what you have learned about every partner. Their preferences stay the same.",
-        "confirmation": "Forget what you have learned about every partner?"
+        "hint": "Clear what you've learned about every partner in this save. You can learn their preferences again.",
+        "confirmation": "Forget what you've learned about all partners in this save?"
       }
     ]
   }

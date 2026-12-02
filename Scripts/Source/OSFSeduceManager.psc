@@ -44,7 +44,7 @@ float[] PartnerDeclineUntil     ; game time (days) until which this partner turn
 
 ; --- the one tracked encounter (the player's current Seduce encounter) --------
 int CurrentEncounter = 0
-bool CurrentInteractive = false  ; the owner channel accepted our actions
+bool CurrentInteractive = false  ; set at encounter start if preferences are on and the owner channel accepts our actions
 Actor CurrentPartner
 float CurrentSpeed = 1.0
 string CurrentPose = ""
@@ -152,12 +152,15 @@ Function OnOSFAction(String modId, String actionId, String invocation)
         endif
         PartnerKnowsSpeed[i] = false
         PartnerKnowsPose[i] = false
-        if PartnerDeclineUntil
-            PartnerDeclineUntil[i] = 0.0
-        endif
         i += 1
     endwhile
-    OSFSettings.CompleteAction(invocation, true, "Forgot what you had learned about " + forgotten + " partners.")
+    string resultText = "No learned preferences to clear."
+    if forgotten == 1
+        resultText = "Cleared learned preferences for one partner."
+    elseif forgotten > 1
+        resultText = "Cleared learned preferences for " + forgotten + " partners."
+    endif
+    OSFSettings.CompleteAction(invocation, true, resultText)
 EndFunction
 
 ; ---------------------------------------------------------------------------
@@ -428,7 +431,7 @@ Function Accumulate()
     float now = Utility.GetCurrentRealTime()
     float elapsed = now - LastEvalTime
     LastEvalTime = now
-    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || FinishCaptured || !PreferencesEnabled
+    if elapsed <= 0.0 || CurrentSpeed <= 0.0 || FinishCaptured
         return
     endif
     CountedSeconds += elapsed
@@ -442,7 +445,7 @@ EndFunction
 ; who gets there first.
 Function Evaluate(bool abRising)
     string owner = OSFSeduce.Owner()
-    if CurrentSpeed <= 0.0 || !PreferencesEnabled
+    if CurrentSpeed <= 0.0
         OSFIntimacy.SetExcitementModifier(CurrentEncounter, CurrentPartner, owner, 1.0)
         LastMatchedAll = false
         return

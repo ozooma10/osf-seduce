@@ -12,6 +12,8 @@ That compiles `OSFSeduce.psc`, `OSFSeduceManager.psc`, and the fragment sources,
 ..\MO2\mods\OSF Seduce
 ```
 
+The build imports OSF Settings' Papyrus sources from the sibling `OSF Settings` checkout.
+
 Useful variants:
 
 ```powershell
@@ -26,6 +28,7 @@ Deployment copies:
 - `meta.ini`
 - `Scripts`
 - `OSF`
+- `SFSE` (OSF Settings panel schema)
 - `Sound`
 
 It overwrites matching files but does not mirror-delete unrelated files from the target mod folder.

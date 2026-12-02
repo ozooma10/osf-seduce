@@ -35,7 +35,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $Root "OSFSeduce.esm") -Destination $stage -Force
 
     # Asset trees that ship verbatim.
-    foreach ($dir in @("OSF", "Sound")) {
+    foreach ($dir in @("OSF", "SFSE", "Sound")) {
         Copy-Item -Path (Join-Path $Root $dir) -Destination $stage -Recurse -Force
     }
 

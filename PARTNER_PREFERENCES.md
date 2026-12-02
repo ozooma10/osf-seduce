@@ -29,8 +29,8 @@ Intimacy supplies the mechanisms; every rule below is Seduce's.
    partner for most of the encounter reveals what the player had been guessing, and that
    knowledge is kept for that partner.
 
-The loop runs in Manual and Auto alike. The opt-out is the *Partner preferences* switch on the
-Settings page (§5), which brings back the old flat amount.
+The loop runs in Manual and Auto alike. Turning off *Use partner preferences* on the
+Settings page (§5) restores the flat reward starting with the next encounter.
 
 ## 2. Preferences
 
@@ -149,8 +149,8 @@ The terminal switch became an OSF Settings page instead, so it needs no ESM reco
 
 | Control | Effect |
 |---|---|
-| **Partner preferences** (on) | Off: no modifiers, prompts or actions, and the original flat reward per partner climax. Turning it off mid-encounter stops the loop at once; the actions stay visible until the encounter ends. |
-| **Forget learned preferences** | Clears what the player has learned about every partner. Their preferences stay the same. |
+| **Use partner preferences** (on) | At the start of each interactive encounter, this enables preference hints, actions and a reward based on the partner's excitement at the finish. With it off, each partner climax gives a fixed reward. Changes during an encounter apply to the next one. |
+| **Forget learned preferences** | Clears learned speeds and positions for every partner in the current save. Partners keep their preferences and any wait before their next invitation. |
 
 The manager registers for changes and the action on init and after every load. Without OSF
 Settings the loop stays on. Seduce's build now imports `OSF Settings\data\Scripts\Source` and
@@ -179,8 +179,8 @@ Two more checks run in Papyrus when the choice is taken: neither is already in a
 the partner is not within the day-long cooldown that follows a *Left wanting* result, in which
 case a notification says they are not in the mood.
 
-**Settings** (same page): *Willing partners can be asked* (on) adds or removes the perk, and
-*Affinity needed* (300, 0 to 1000) sets the threshold.
+Under **Invitations**, *Show Seduce beside Talk* (on) enables the extra choice.
+*Affinity needed to invite* (300, range 0 to 1000) sets its threshold.
 
 **Records**, added by [tools/esm/Add-InvitePerk.py](tools/esm/Add-InvitePerk.py) through Spriggit:
 
