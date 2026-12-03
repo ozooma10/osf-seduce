@@ -23,9 +23,7 @@ Intimacy supplies the mechanisms; every rule below is Seduce's.
 3. **The finish is the test.** The result depends on how full the partner's bar is at the moment
    the finish begins. In Manual the player chooses that moment. In Auto the scene finishes as
    soon as either bar is full, so a player who is ahead of their partner finishes alone.
-4. **During, optional.** Two actions: *Ask what they like* reveals one preference, once per
-   encounter. *Hold back* slows the player's own bar so the partner can catch up.
-5. **After.** Affinity scales with the result instead of a flat amount per climax. Matching the
+4. **After.** Affinity scales with the result instead of a flat amount per climax. Matching the
    partner for most of the encounter reveals what the player had been guessing, and that
    knowledge is kept for that partner.
 
@@ -86,12 +84,9 @@ each activity change.
 | Wrong position, wants `bridge` | "I want to see you." | "Lie back. I want to see you." | negative |
 | A missed preference was just fixed, or both match and the bar is rising | "Yes... better." / "Don't stop." / "Mm, that's it." / "Just like that.", in rotation | same | positive |
 
-**Actions.**
-
-| Id | Label | Effect |
-|---|---|---|
-| `ask` | Ask what they like | Reveals the next unknown preference as a prompt and records it as known. Disabled after use for the rest of the encounter. |
-| `hold` | Hold back / Let go | Toggles a modifier of ×0.3 on the player's own meter. |
+**Deferred actions.** *Ask what they like* and *Hold back / Let go* are deferred. Players use
+Intimacy's speed, position and finish controls to respond to hints. Seduce records preferences
+automatically at the end of a qualifying encounter.
 
 **Reward**, once, at the end of an interactive encounter that reached its finish:
 
@@ -132,7 +127,7 @@ Everything above, in `OSFSeduceManager.psc`, with no new ESM records:
 
 - Partner records are script arrays on the manager quest, saved with it: up to 128 partners,
   each with speed, position, known flags and an encounter count.
-- The manager registers for begin, stage, change, climax, end, excitement, control and action
+- The manager registers for begin, stage, change, climax, end, excitement and control
   events on Seduce's own encounters.
 - Time with both preferences matched is accumulated between events with
   `Utility.GetCurrentRealTime`, only while unpaused and before the finish. It is an approximation
@@ -149,7 +144,7 @@ The terminal switch became an OSF Settings page instead, so it needs no ESM reco
 
 | Control | Effect |
 |---|---|
-| **Use partner preferences** (on) | At the start of each interactive encounter, this enables preference hints, actions and a reward based on the partner's excitement at the finish. With it off, each partner climax gives a fixed reward. Changes during an encounter apply to the next one. |
+| **Use partner preferences** (on) | Enables hints, automatic learning and a reward based on the partner's excitement at the finish. With it off, each partner climax gives a fixed reward. Changes during an encounter apply to the next one. |
 | **Forget learned preferences** | Clears learned speeds and positions for every partner in the current save. Partners keep their preferences and any wait before their next invitation. |
 | **With partner preferences (%)** (100) | Multiplies the affinity earned from the encounter result. |
 | **Per climax without preferences (%)** (100) | Multiplies the flat affinity gain for each partner climax. This also applies to non-interactive encounters. |
@@ -228,7 +223,7 @@ Compiles only. Untested in game:
 
 - the invite checks listed in §5;
 - whether the Settings page loads and its switches and action reach the manager;
-- whether prompts and actions appear on OSF Intimacy's strip;
+- whether preference hints appear on OSF Intimacy's strip;
 - how often the partner talks in practice;
 - whether the 1.3 / 0.7 / 0.25 rates make finishing together achievable but not automatic;
 - how Auto's own walk to the finishing clip moves the bars before they are read;

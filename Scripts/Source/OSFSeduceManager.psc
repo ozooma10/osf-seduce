@@ -46,7 +46,7 @@ float[] PartnerDeclineUntil     ; game time (days) until which this partner turn
 
 ; --- the one tracked encounter (the player's current Seduce encounter) --------
 int CurrentEncounter = 0
-bool CurrentInteractive = false  ; set at encounter start if preferences are on and the owner channel accepts our actions
+bool CurrentInteractive = false  ; partner preferences are active for this encounter
 Actor CurrentPartner
 float CurrentSpeed = 1.0
 string CurrentPose = ""
@@ -67,8 +67,6 @@ float FinishPlayer = 0.0
 float LastHintTime = -100.0
 int LastPartnerBucket = 0        ; partner excitement / 25, for rising crossings
 int PositiveLine = 0
-bool AskUsed = false
-bool HoldingBack = false
 
 ; ---------------------------------------------------------------------------
 ; Lifecycle
@@ -99,7 +97,7 @@ Function RegisterCallbacks()
         OSFIntimacy.UnregisterEncounterCallback(iEncounterToken)
     endif
     int mask = OSFIntimacy.EVENT_BEGIN() + OSFIntimacy.EVENT_STAGE() + OSFIntimacy.EVENT_CHANGE() + OSFIntimacy.EVENT_CLIMAX() \
-        + OSFIntimacy.EVENT_END() + OSFIntimacy.EVENT_EXCITEMENT() + OSFIntimacy.EVENT_CONTROL() + OSFIntimacy.EVENT_ACTION()
+        + OSFIntimacy.EVENT_END() + OSFIntimacy.EVENT_EXCITEMENT() + OSFIntimacy.EVENT_CONTROL()
     iEncounterToken = OSFIntimacy.RegisterEncounterCallback(self, "OnEncounterEvent", OSFSeduce.Owner(), mask)
     if !iEncounterToken
         Debug.Trace("OSFSeduce: could not register for OSF Intimacy events; is OSF Intimacy installed?")
@@ -287,8 +285,7 @@ EndFunction
 ; Partner preference loop (PARTNER_PREFERENCES.md)
 ; ---------------------------------------------------------------------------
 
-; A new Seduce encounter. It is tracked when the player and one partner are in it; it runs the loop
-; when the owner channel accepts our actions, which Intimacy allows only for interactive encounters.
+; Track the player's partner and enable preference hints when Intimacy supports them.
 Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
     Actor player = Game.GetPlayer()
     Actor[] cast = OSFIntimacy.GetEncounterCast(akEvent.Encounter)
@@ -326,14 +323,11 @@ Function BeginTracking(OSFIntimacyTypes:EncounterEvent akEvent)
     FinishPlayer = 0.0
     LastHintTime = -100.0
     LastPartnerBucket = 0
-    AskUsed = false
-    HoldingBack = false
-    string owner = OSFSeduce.Owner()
-    CurrentInteractive = PreferencesEnabled && OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", true)
+    ; At BEGIN the prompt is empty. Intimacy accepts the clear only for a live interactive encounter.
+    CurrentInteractive = PreferencesEnabled && OSFIntimacy.SetEncounterPrompt(CurrentEncounter, OSFSeduce.Owner(), "")
     if !CurrentInteractive
         return
     endif
-    OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "hold", "Hold back", true)
     PartnerOnTop = PartnerRole() == "top"
     Evaluate(false)
     StartTimer(5.0, 1)
@@ -372,10 +366,6 @@ Function OnTrackedEvent(OSFIntimacyTypes:EncounterEvent akEvent)
     Accumulate()
     if type == OSFIntimacy.EVENT_END()
         FinishEncounter(akEvent)
-        return
-    endif
-    if type == OSFIntimacy.EVENT_ACTION()
-        OnAction(akEvent.ActionId)
         return
     endif
     if type == OSFIntimacy.EVENT_CLIMAX()
@@ -549,34 +539,6 @@ Function Say(string asText, int aiTone, float afNow)
     LastHintTime = afNow
 EndFunction
 
-Function OnAction(string asId)
-    string owner = OSFSeduce.Owner()
-    if asId == "ask" && !AskUsed
-        AskUsed = true
-        OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "ask", "Ask what they like", false)
-        int slot = PartnerSlot(CurrentPartner)
-        string answer = "You already know what they like."
-        if !KnowsSpeed(slot)
-            answer = "\"I like it " + SpeedWord(PreferredSpeed(slot)) + ".\""
-            Learn(slot, true, false)
-        elseif !KnowsPose(slot)
-            answer = "\"" + PoseAnswer(PreferredPose(slot)) + "\""
-            Learn(slot, false, true)
-        endif
-        Say(answer, 0, Utility.GetCurrentRealTime())
-    elseif asId == "hold"
-        HoldingBack = !HoldingBack
-        float rate = 1.0
-        string label = "Hold back"
-        if HoldingBack
-            rate = 0.3
-            label = "Let go"
-        endif
-        OSFIntimacy.SetExcitementModifier(CurrentEncounter, Game.GetPlayer(), owner, rate)
-        OSFIntimacy.SetEncounterAction(CurrentEncounter, owner, "hold", label, true)
-    endif
-EndFunction
-
 ; Judges the encounter once, on the partner's bar at the moment the finish began, and pays the reward.
 ; An encounter that was stopped or interrupted before its finish pays nothing.
 ;   score = 0.3 + 1.2 x partner bar / 100, plus 0.5 when both bars were at 85 or more ("together")
@@ -623,8 +585,9 @@ Function FinishEncounter(OSFIntimacyTypes:EncounterEvent akEvent)
     if CountedSeconds > 0.0
         fraction = MatchedSeconds / CountedSeconds
     endif
-    if CountedSeconds >= 20.0 && fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
-        Learn(slot, true, true)
+    if slot >= 0 && CountedSeconds >= 20.0 && fraction >= 0.6 && !(KnowsSpeed(slot) && KnowsPose(slot))
+        PartnerKnowsSpeed[slot] = true
+        PartnerKnowsPose[slot] = true
         Debug.Notification("You've learned what they like.")
     endif
     Debug.Trace("OSFSeduce: encounter " + handle + " score " + score + ", partner " + FinishPartner + ", player " + FinishPlayer + ", matched " + fraction)
@@ -712,18 +675,6 @@ bool Function KnowsPose(int aiSlot)
     return aiSlot >= 0 && PartnerKnowsPose[aiSlot]
 EndFunction
 
-Function Learn(int aiSlot, bool abSpeed, bool abPose)
-    if aiSlot < 0
-        return
-    endif
-    if abSpeed
-        PartnerKnowsSpeed[aiSlot] = true
-    endif
-    if abPose
-        PartnerKnowsPose[aiSlot] = true
-    endif
-EndFunction
-
 ; 0 slow below 0.85x, 2 fast from 1.25x, otherwise 1 steady.
 int Function SpeedBand(float afSpeed)
     if afSpeed < 0.85
@@ -758,13 +709,6 @@ string Function PoseWord(int aiPose)
         return "they like it from behind"
     endif
     return "they like to see you"
-EndFunction
-
-string Function PoseAnswer(int aiPose)
-    if aiPose == 1
-        return "From behind."
-    endif
-    return "Face to face. I want to see you."
 EndFunction
 
 ; ---------------------------------------------------------------------------
