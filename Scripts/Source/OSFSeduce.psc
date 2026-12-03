@@ -59,6 +59,26 @@ int Function StartEncounter(Actor akBottom, Actor akTop, OSFIntimacyTypes:Encoun
     return handle
 EndFunction
 
+Function ChooseInstalled(Actor akBottom, Actor akTop, OSFIntimacyTypes:EncounterRequest akOpts = None) global
+    if !AreAdultActors(akBottom, akTop)
+        return
+    endif
+    OSFIntimacyTypes:EncounterRequest req = NewRequest(akTop, akOpts)
+    req.Navigation = "route"
+    req.Progression = OSFIntimacy.PROGRESSION_MANUAL()
+    req.Control = OSFIntimacy.CONTROL_PLAYER()
+    if akOpts
+        req.Site = akOpts.Site
+    endif
+    if !OSFIntimacy.OpenActivityPicker(SceneActors(akBottom, akTop), req)
+        string hint = OSFIntimacy.GetLastRefusalHint(Owner())
+        if hint == ""
+            hint = "The activity picker couldn't open. Check that OSF UI and OSF Settings are enabled."
+        endif
+        Debug.Notification(hint)
+    endif
+EndFunction
+
 ; --- explicit id play (escape hatch) -----------------------------------------
 ; Plays one specific animation by its pack id. This DOES couple the caller to a particular pack's ids; prefer the tag helpers below for pack-agnostic content.
 Function Play(string asId, Actor akBottom, Actor akTop, OSFIntimacyTypes:EncounterRequest akOpts = None) global

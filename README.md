@@ -5,8 +5,8 @@ OSF Seduce is a Starfield port of the **SAF/NAF Seduce** mod by **Gray User**, r
 The mod requires:
 
 - OSF Animation 2.0 candidate (https://github.com/ozooma10/osf-animation).
-- Matching OSF Intimacy built for scene API 3.0/services API 5.0. Seduce starts its scenes as OSF Intimacy
-  encounters and rewards companions on their climax events.
+- A matching OSF Intimacy build. Seduce starts its scenes through Intimacy, which handles
+  actor preparation, activity selection and encounter controls.
 
 ## Build
 
@@ -25,12 +25,17 @@ they do not start midway through a sequence. Intimacy owns manual progression;
 the retired `allowManualHold` motion field is removed. Rebuild and install Seduce
 and Intimacy together, including their PEX, content, and UI/settings files.
 
-Run `python tools/verify-animation2.py` to verify the preserved entry IDs, authored
-timing/cues/routes, and semantic bindings. Bridge/Down Dog retain their existing
-Haters fit and anatomy/access requirements; configure those actors/providers in
-Intimacy before testing. Offline checks do not qualify saved VM migration or live
-playback. The old `Stage` debug helper controls a node's internal segments, not
-global-node jumps; use Intimacy navigation for the migrated sequence.
+Bridge and Down Dog support a vanilla male top and female partner with their stock
+bodies and underwear. Both positions use their original paired clips. If the top
+uses the supported Haters body and extended male skeleton, Intimacy can equip the
+erect presentation and Animation can align it to the receiving body. Leave **Body**
+on **Automatic** and **Vaginal access** on **Auto** for the first test. Seduce uses the receiving
+actor's vaginal anatomy as its default for access. An explicit **Off** choice
+or a blocking device can still prevent the encounter.
+
+Run `python tools/verify-animation2.py` to check the entry IDs, timing, cues, routes
+and semantic bindings. Use Intimacy's move picker to switch positions. The
+`Stage` debug helper controls the current node's internal segments.
 
 ## Partner preferences
 
@@ -65,7 +70,20 @@ set on the companion terminal. For example, with the usual 25 points per climax,
 
 ## In-Game Smoke Test
 
-Enable this mod and OSF Animation in MO2, launch through SFSE, then use the console:
+Enable OSF Seduce, its `OSFSeduce.esm`, OSF Animation and OSF Intimacy in MO2.
+Include OSF Settings and OSF UI for the encounter controls. Launch through SFSE.
+At a Pharmaceutical Lab, craft **Seduction Pheromone** from one Hippolyta and
+one Hallucinogen. For a console test, run `help "Seduction Pheromone" 4 ALCH`,
+then `player.additem <displayed FormID> 1`. Use it from Aid and talk to an
+eligible adult within two minutes. Alternatively, a companion with at least
+300 affinity offers **Seduce** beside Talk under default invitation settings.
+
+Choose the player's role. **Bridge** and **Down Dog** start the named position
+immediately. **Choose from installed activities** opens a list for this pair and
+their surroundings. Selecting an entry starts the pack's authored sequence.
+Furniture activities appear when a matching site is nearby. Closing the picker
+returns to gameplay. Try both player roles, since a pack can require a specific
+cast or anatomy. For a direct playback check, use these console commands.
 
 ```text
 cgf "OSFSeduce.Random" <refA> <refB>

@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "osf.seduce.bridge-down-dog",
   "owner": "osf.seduce",
-  "revision": 4,
+  "revision": 5,
   "kind": "base",
   "vocabulary": {
     "osf.intimacy.core": 2
@@ -11,6 +11,7 @@
     "osf_seduce_bridge": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -19,7 +20,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -53,6 +56,7 @@
     "osf_seduce_bridge/build": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -61,7 +65,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -87,6 +93,7 @@
     "osf_seduce_bridge/intense": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -95,7 +102,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -121,6 +130,7 @@
     "osf_seduce_bridge/climax": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -129,7 +139,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -155,6 +167,7 @@
     "osf_seduce_downdog": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -163,7 +176,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -197,6 +212,7 @@
     "osf_seduce_downdog/build": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -205,7 +221,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -231,6 +249,7 @@
     "osf_seduce_downdog/intense": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -239,7 +258,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
@@ -265,6 +286,7 @@
     "osf_seduce_downdog/climax": {
       "roles": {
         "bottom": {
+          "vaginalAccessFromAnatomy": true,
           "requires": [
             "anatomy.vagina",
             "access.vaginal"
@@ -273,7 +295,9 @@
         },
         "top": {
           "requires": [
-            "anatomy.penis",
+            "anatomy.penis"
+          ],
+          "preferred": [
             "penis.erect"
           ],
           "fit": "haters-extended-male-erect-v1",
