@@ -37,8 +37,8 @@ prevents a pool start because its required ending contains vaginal acts. A route
 request does not reserve an ending and instead rechecks later nodes as they are reached.
 `OnlyActs` remains deferred.
 
-Keep the existing `bridge` / `down_dog` pose IDs until actual clip arrangements have been
-reviewed. Exact alignment, fit, continuity, audio, camera restoration and player/controller
+Bridge and Down Dog both use the core `on_all_fours` pose, so either family's exit matches the
+other's entry. Exact alignment, fit, continuity, audio, camera restoration and player/controller
 interaction remain live acceptance work.
 
 ## Unconverted content

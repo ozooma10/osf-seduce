@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "osf.seduce.bridge-down-dog",
   "owner": "osf.seduce",
-  "revision": 5,
+  "revision": 6,
   "kind": "base",
   "vocabulary": {
     "osf.intimacy.core": 2
@@ -29,8 +29,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "bridge",
-      "exitPose": "bridge",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "playerCutEntry": true,
       "acts": [
         {
@@ -74,8 +74,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "bridge",
-      "exitPose": "bridge",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
@@ -111,8 +111,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "bridge",
-      "exitPose": "bridge",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
@@ -148,8 +148,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "bridge",
-      "exitPose": "bridge",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
@@ -185,8 +185,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "down_dog",
-      "exitPose": "down_dog",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "playerCutEntry": true,
       "acts": [
         {
@@ -230,8 +230,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "down_dog",
-      "exitPose": "down_dog",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
@@ -267,8 +267,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "down_dog",
-      "exitPose": "down_dog",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
@@ -304,8 +304,8 @@
           "voice": "generated"
         }
       },
-      "entryPose": "down_dog",
-      "exitPose": "down_dog",
+      "entryPose": "on_all_fours",
+      "exitPose": "on_all_fours",
       "acts": [
         {
           "act": "vaginal",
